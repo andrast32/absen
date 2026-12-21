@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+#qr-reader {
+  border: none !important;
+}
+
+#qr-reader video {
+  border-radius: 1rem;
+  object-fit: cover;
+}
