@@ -53,22 +53,84 @@ function getInitials(name = "") {
 
 function SkeletonList({ count = 4 }) {
   return (
-    <div className="space-y-2.5 animate-pulse">
+    <div className="space-y-3 animate-pulse">
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="h-16 rounded-2xl bg-slate-100 border border-slate-200/70 px-4 flex items-center justify-between"
+          className="h-16 rounded-2xl bg-white border border-slate-100 shadow-sm px-4 flex items-center justify-between"
         >
           <div className="flex items-center gap-3 w-2/3">
-            <div className="w-9 h-9 rounded-xl bg-slate-200 shrink-0" />
+            <div className="w-10 h-10 rounded-xl bg-slate-200/80 shrink-0" />
             <div className="space-y-2 w-full">
-              <div className="h-3 bg-slate-200 rounded-full w-3/4" />
-              <div className="h-2.5 bg-slate-200/80 rounded-full w-1/2" />
+              <div className="h-3 bg-slate-200/90 rounded-full w-3/4" />
+              <div className="h-2.5 bg-slate-100 rounded-full w-1/2" />
             </div>
           </div>
-          <div className="w-10 h-7 rounded-xl bg-slate-200" />
+          <div className="w-11 h-7 rounded-xl bg-slate-200/80" />
         </div>
       ))}
+    </div>
+  );
+}
+
+function TabTransitionSkeleton({ menu }) {
+  if (menu === "home") {
+    return (
+      <div className="space-y-4 animate-pulse">
+        <div className="h-36 rounded-3xl bg-slate-200/80 shadow-sm p-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-slate-300/70" />
+              <div className="space-y-2">
+                <div className="h-2.5 w-20 bg-slate-300/70 rounded-full" />
+                <div className="h-3.5 w-32 bg-slate-300/80 rounded-full" />
+              </div>
+            </div>
+            <div className="w-16 h-11 rounded-xl bg-slate-300/70" />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="h-11 rounded-xl bg-slate-300/60" />
+            <div className="h-11 rounded-xl bg-slate-300/60" />
+          </div>
+        </div>
+        <div className="h-20 rounded-2xl bg-indigo-100/80 shadow-sm" />
+        <div className="grid grid-cols-2 gap-3">
+          <div className="h-28 rounded-2xl bg-slate-200/70" />
+          <div className="h-28 rounded-2xl bg-slate-200/70" />
+          <div className="col-span-2 h-18 rounded-2xl bg-slate-200/70 py-8" />
+        </div>
+      </div>
+    );
+  }
+
+  if (menu === "leaderboard" || menu === "nilai_kelompok") {
+    return (
+      <div className="space-y-4 animate-pulse">
+        <div className="h-11 rounded-xl bg-slate-200/70" />
+        <div className="h-44 rounded-3xl bg-slate-200/70 p-4 flex items-end gap-3">
+          <div className="flex-1 h-24 rounded-t-2xl bg-slate-300/70" />
+          <div className="flex-1 h-32 rounded-t-2xl bg-slate-300/90" />
+          <div className="flex-1 h-20 rounded-t-2xl bg-slate-300/70" />
+        </div>
+        <SkeletonList count={4} />
+      </div>
+    );
+  }
+
+  if (menu === "absen") {
+    return (
+      <div className="space-y-4 animate-pulse">
+        <div className="h-[270px] rounded-3xl bg-slate-200/70 border-2 border-dashed border-slate-300/80" />
+        <div className="h-12 rounded-2xl bg-indigo-200/70" />
+        <div className="h-4 w-48 mx-auto rounded-full bg-slate-200/70" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4 animate-pulse">
+      <div className="h-24 rounded-2xl bg-indigo-100/80" />
+      <SkeletonList count={4} />
     </div>
   );
 }
@@ -89,21 +151,21 @@ function PodiumTop3({ items = [], type = "siswa", onSelect }) {
     const styles = {
       1: {
         avatar:
-          "bg-gradient-to-br from-amber-300 to-amber-500 text-amber-950 ring-4 ring-amber-200 w-14 h-14 text-sm",
-        bar: "bg-gradient-to-t from-amber-500 to-amber-400 text-white h-20",
-        badge: "bg-amber-100 text-amber-700",
+          "bg-gradient-to-br from-amber-300 to-amber-500 text-amber-950 ring-4 ring-amber-200/90 w-14 h-14 text-sm shadow-[0_8px_20px_rgba(245,158,11,0.35)]",
+        bar: "bg-gradient-to-t from-amber-500 to-amber-400 text-white h-20 shadow-[0_-4px_16px_rgba(245,158,11,0.25)]",
+        badge: "bg-amber-100 text-amber-700 shadow-sm",
       },
       2: {
         avatar:
-          "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-800 ring-4 ring-slate-100 w-12 h-12 text-xs",
+          "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-800 ring-4 ring-slate-100 w-12 h-12 text-xs shadow-md",
         bar: "bg-gradient-to-t from-slate-400 to-slate-300 text-white h-14",
-        badge: "bg-slate-100 text-slate-700",
+        badge: "bg-slate-100 text-slate-700 shadow-sm",
       },
       3: {
         avatar:
-          "bg-gradient-to-br from-orange-200 to-orange-400 text-orange-950 ring-4 ring-orange-100 w-12 h-12 text-xs",
+          "bg-gradient-to-br from-orange-200 to-orange-400 text-orange-950 ring-4 ring-orange-100 w-12 h-12 text-xs shadow-md",
         bar: "bg-gradient-to-t from-orange-400 to-orange-300 text-white h-11",
-        badge: "bg-orange-100 text-orange-700",
+        badge: "bg-orange-100 text-orange-700 shadow-sm",
       },
     }[rank];
 
@@ -118,11 +180,11 @@ function PodiumTop3({ items = [], type = "siswa", onSelect }) {
         {isFirst && (
           <Crown
             size={18}
-            className="text-amber-500 fill-amber-400 mb-1 drop-shadow-sm"
+            className="text-amber-500 fill-amber-400 mb-1 drop-shadow-[0_2px_6px_rgba(245,158,11,0.5)] animate-bounce"
           />
         )}
         <div
-          className={`rounded-full font-extrabold flex items-center justify-center shadow-md ${styles.avatar}`}
+          className={`rounded-full font-extrabold flex items-center justify-center ${styles.avatar}`}
         >
           {getInitials(label)}
         </div>
@@ -138,7 +200,7 @@ function PodiumTop3({ items = [], type = "siswa", onSelect }) {
           {item.total_nilai} pts
         </span>
         <div
-          className={`w-full rounded-t-2xl flex items-start justify-center pt-2 font-black text-base shadow-inner ${styles.bar}`}
+          className={`w-full rounded-t-2xl flex items-start justify-center pt-2 font-black text-base ${styles.bar}`}
         >
           #{rank}
         </div>
@@ -147,7 +209,7 @@ function PodiumTop3({ items = [], type = "siswa", onSelect }) {
   };
 
   return (
-    <div className="pt-3 px-2 pb-1 bg-gradient-to-b from-indigo-50/70 to-slate-50/40 border border-indigo-100/80 rounded-2xl flex items-end gap-2">
+    <div className="pt-4 px-2 pb-1 bg-gradient-to-b from-indigo-50/80 via-white to-slate-50/70 border border-indigo-100/90 rounded-3xl flex items-end gap-2 shadow-[0_12px_30px_rgba(79,70,229,0.08)]">
       {renderSlot(top2, 2)}
       {renderSlot(top1, 1)}
       {renderSlot(top3, 3)}
@@ -157,7 +219,9 @@ function PodiumTop3({ items = [], type = "siswa", onSelect }) {
 
 export default function App() {
   const [menu, setMenu] = useState("home");
+  const [tabSwitching, setTabSwitching] = useState(false);
   const [isBlurred, setIsBlurred] = useState(false);
+  const tabTimerRef = useRef(null);
 
   const [daftarKelas, setDaftarKelas] = useState([]);
   const [selectedKelas, setSelectedKelas] = useState("");
@@ -208,6 +272,7 @@ export default function App() {
   const [submitting, setSubmitting] = useState(false);
   const [successInfo, setSuccessInfo] = useState(null);
 
+  // Proteksi dasar anti-screenshot, anti-copy & auto-blur
   useEffect(() => {
     const onBlur = () => setIsBlurred(true);
     const onFocus = () => setIsBlurred(false);
@@ -237,6 +302,7 @@ export default function App() {
       document.removeEventListener("visibilitychange", onVis);
       document.removeEventListener("contextmenu", onContext);
       window.removeEventListener("keydown", onKeyDown);
+      if (tabTimerRef.current) clearTimeout(tabTimerRef.current);
     };
   }, []);
 
@@ -264,7 +330,9 @@ export default function App() {
       if (list.length > 0 && !selectedKelas) {
         setSelectedKelas(String(list[0].id_kelas));
       }
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   useEffect(() => {
@@ -350,7 +418,9 @@ export default function App() {
         all: idxAll !== -1 ? idxAll + 1 : null,
         totalAll: rankedAll.length,
       });
-    } catch {}
+    } catch {
+      // ignore
+    }
   }
 
   async function loadRiwayatSaya(profile = lastSiswa) {
@@ -505,7 +575,9 @@ export default function App() {
       try {
         await html5QrRef.current.stop();
         html5QrRef.current.clear();
-      } catch {}
+      } catch {
+        // ignore
+      }
       html5QrRef.current = null;
     }
     setScanning(false);
@@ -697,6 +769,7 @@ export default function App() {
   }
 
   function navigateTo(target) {
+    if (target === menu && target !== "absen") return;
     stopScanner();
     stopCamera();
     if (target === "absen") setStep("scan");
@@ -709,8 +782,14 @@ export default function App() {
     }
     setSelectedTugasMenuSiswa(null);
     setActiveKelompokModal(null);
+
+    if (tabTimerRef.current) clearTimeout(tabTimerRef.current);
     setMenu(target);
+    setTabSwitching(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
+    tabTimerRef.current = setTimeout(() => {
+      setTabSwitching(false);
+    }, 260);
   }
 
   const siswaById = Object.fromEntries(
@@ -860,7 +939,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-[100dvh] bg-gradient-to-br from-slate-100 via-indigo-50/40 to-sky-50/60 text-slate-800 relative overflow-x-hidden flex flex-col items-center justify-start sm:justify-center sm:p-4 select-none transition ${
+      className={`min-h-[100dvh] bg-gradient-to-br from-slate-100 via-indigo-50/50 to-sky-50/70 text-slate-800 relative overflow-x-hidden flex flex-col items-center justify-start sm:justify-center sm:p-4 select-none transition ${
         isBlurred ? "blur-md brightness-75" : ""
       }`}
     >
@@ -873,14 +952,14 @@ export default function App() {
       </div>
 
       {/* Main App Card */}
-      <div className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl sm:rounded-[32px] sm:shadow-[0_24px_70px_rgba(15,23,42,0.10)] sm:border border-white min-h-[100dvh] sm:min-h-[680px] flex flex-col">
+      <div className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl sm:rounded-[32px] sm:shadow-[0_28px_80px_rgba(15,23,42,0.12)] sm:border border-white min-h-[100dvh] sm:min-h-[680px] flex flex-col">
         {/* Header Sticky */}
-        <div className="sticky top-0 z-20 px-5 pt-5 pb-4 bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 text-white overflow-hidden sm:rounded-t-[32px] shadow-md">
-          <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
-          <div className="absolute -left-10 -bottom-10 w-28 h-28 rounded-full bg-blue-400/20 blur-xl pointer-events-none" />
+        <div className="sticky top-0 z-20 px-5 pt-5 pb-4 bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 text-white overflow-hidden sm:rounded-t-[32px] shadow-[0_10px_28px_rgba(79,70,229,0.28)]">
+          <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/15 blur-xl pointer-events-none" />
+          <div className="absolute -left-10 -bottom-10 w-28 h-28 rounded-full bg-blue-300/25 blur-xl pointer-events-none" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-inner">
+              <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
                 <Sparkles size={20} />
               </div>
               <div>
@@ -892,7 +971,7 @@ export default function App() {
                 </p>
               </div>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-200/40 text-emerald-50 text-[10px] font-bold flex items-center gap-1">
+            <span className="px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-200/40 text-emerald-50 text-[10px] font-bold flex items-center gap-1 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
               LIVE
             </span>
@@ -900,812 +979,831 @@ export default function App() {
         </div>
 
         {/* Content Area */}
-        <div className="p-5 flex-1 pb-28">
-          {/* HOME */}
-          {menu === "home" && (
-            <div className="space-y-4">
-              {lastSiswa ? (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white shadow-lg space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center font-extrabold text-sm shrink-0">
-                        {getInitials(lastSiswa.nama_siswa)}
+        <div className="p-5 flex-1 pb-32">
+          {tabSwitching ? (
+            <TabTransitionSkeleton menu={menu} />
+          ) : (
+            <>
+              {/* HOME */}
+              {menu === "home" && (
+                <div className="space-y-4">
+                  {lastSiswa ? (
+                    <div className="p-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white shadow-[0_18px_36px_rgba(15,23,42,0.28)] border border-white/10 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center font-extrabold text-sm shrink-0 shadow-inner">
+                            {getInitials(lastSiswa.nama_siswa)}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[10px] uppercase tracking-wider text-indigo-200 font-bold">
+                              Halo kembali 👋
+                            </p>
+                            <h2 className="font-bold text-sm truncate">
+                              {lastSiswa.nama_siswa}
+                            </h2>
+                            <p className="text-[11px] text-indigo-200">
+                              {lastSiswa.nama_kelas}
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => navigateTo("riwayat")}
+                          className="text-right shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl border border-white/15 transition active:scale-95"
+                        >
+                          <span className="text-[9px] uppercase text-indigo-200 font-bold block">
+                            Total Poin
+                          </span>
+                          <span className="text-lg font-black text-amber-300 leading-none">
+                            {riwayatData?.total_nilai ?? 0}
+                          </span>
+                        </button>
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] uppercase tracking-wider text-indigo-200 font-bold">
-                          Halo kembali 👋
+
+                      <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedKelas(String(lastSiswa.id_kelas));
+                            setRankScope("kelas");
+                            navigateTo("leaderboard");
+                          }}
+                          className="flex items-center justify-between bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl border border-white/10 transition text-left active:scale-95"
+                        >
+                          <div>
+                            <span className="text-[9px] uppercase text-indigo-200 font-bold block">
+                              Rank Kelas
+                            </span>
+                            <span className="text-sm font-black text-emerald-300 leading-tight">
+                              {myRank.kelas ? `#${myRank.kelas}` : "-"}
+                              <span className="text-[10px] font-semibold text-indigo-200/80 ml-1">
+                                / {myRank.totalKelas || "-"}
+                              </span>
+                            </span>
+                          </div>
+                          <Trophy
+                            size={15}
+                            className="text-emerald-300 shrink-0"
+                          />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setRankScope("semua");
+                            navigateTo("leaderboard");
+                          }}
+                          className="flex items-center justify-between bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl border border-white/10 transition text-left active:scale-95"
+                        >
+                          <div>
+                            <span className="text-[9px] uppercase text-indigo-200 font-bold block">
+                              All Class
+                            </span>
+                            <span className="text-sm font-black text-amber-300 leading-tight">
+                              {myRank.all ? `#${myRank.all}` : "-"}
+                              <span className="text-[10px] font-semibold text-indigo-200/80 ml-1">
+                                / {myRank.totalAll || "-"}
+                              </span>
+                            </span>
+                          </div>
+                          <Crown
+                            size={15}
+                            className="text-amber-300 shrink-0"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="px-4 py-3.5 rounded-2xl bg-indigo-50/90 border border-indigo-100 shadow-sm flex items-center justify-between">
+                      <div>
+                        <p className="text-xs font-bold text-slate-800">
+                          Selamat datang! 👋
                         </p>
-                        <h2 className="font-bold text-sm truncate">
-                          {lastSiswa.nama_siswa}
-                        </h2>
-                        <p className="text-[11px] text-indigo-200">
-                          {lastSiswa.nama_kelas}
+                        <p className="text-[11px] text-slate-500 mt-0.5">
+                          Scan QR untuk mencatat kehadiran hari ini
                         </p>
                       </div>
                     </div>
-                    <button
-                      onClick={() => navigateTo("riwayat")}
-                      className="text-right shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl border border-white/15 transition"
-                    >
-                      <span className="text-[9px] uppercase text-indigo-200 font-bold block">
-                        Total Poin
-                      </span>
-                      <span className="text-lg font-black text-amber-300 leading-none">
-                        {riwayatData?.total_nilai ?? 0}
-                      </span>
-                    </button>
-                  </div>
+                  )}
 
-                  {/* Rank Top Kelas & All Class */}
-                  <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-white/10">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedKelas(String(lastSiswa.id_kelas));
-                        setRankScope("kelas");
-                        navigateTo("leaderboard");
-                      }}
-                      className="flex items-center justify-between bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl border border-white/10 transition text-left"
-                    >
-                      <div>
-                        <span className="text-[9px] uppercase text-indigo-200 font-bold block">
-                          Rank Kelas
-                        </span>
-                        <span className="text-sm font-black text-emerald-300 leading-tight">
-                          {myRank.kelas ? `#${myRank.kelas}` : "-"}
-                          <span className="text-[10px] font-semibold text-indigo-200/80 ml-1">
-                            / {myRank.totalKelas || "-"}
-                          </span>
-                        </span>
+                  <button
+                    onClick={() => navigateTo("absen")}
+                    className="group w-full p-5 rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-left flex items-center justify-between shadow-[0_14px_30px_rgba(79,70,229,0.35)] active:scale-[0.98] transition"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shadow-inner">
+                        <QrCode size={25} className="text-white" />
                       </div>
-                      <Trophy size={15} className="text-emerald-300 shrink-0" />
+                      <div>
+                        <h2 className="font-bold text-base text-white">
+                          Lakukan Absen
+                        </h2>
+                        <p className="text-xs text-indigo-100">
+                          Scan QR guru & verifikasi selfie
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronRight
+                      size={20}
+                      className="text-white/80 group-hover:translate-x-1 transition"
+                    />
+                  </button>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      onClick={() => navigateTo("kelompok")}
+                      className="p-4 rounded-2xl bg-white hover:bg-emerald-50/60 border border-slate-100 shadow-[0_8px_24px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_28px_rgba(16,185,129,0.12)] text-left space-y-2.5 active:scale-[0.97] transition"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm">
+                        <Users size={20} />
+                      </div>
+                      <div>
+                        <h2 className="font-bold text-sm text-slate-800">
+                          Daftar Tim
+                        </h2>
+                        <p className="text-[11px] text-slate-500">
+                          Pilih tugas & anggota
+                        </p>
+                      </div>
                     </button>
 
                     <button
-                      type="button"
-                      onClick={() => {
-                        setRankScope("semua");
-                        navigateTo("leaderboard");
-                      }}
-                      className="flex items-center justify-between bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl border border-white/10 transition text-left"
+                      onClick={() => navigateTo("nilai_kelompok")}
+                      className="p-4 rounded-2xl bg-white hover:bg-sky-50/60 border border-slate-100 shadow-[0_8px_24px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_28px_rgba(14,165,233,0.12)] text-left space-y-2.5 active:scale-[0.97] transition"
                     >
-                      <div>
-                        <span className="text-[9px] uppercase text-indigo-200 font-bold block">
-                          All Class
-                        </span>
-                        <span className="text-sm font-black text-amber-300 leading-tight">
-                          {myRank.all ? `#${myRank.all}` : "-"}
-                          <span className="text-[10px] font-semibold text-indigo-200/80 ml-1">
-                            / {myRank.totalAll || "-"}
-                          </span>
-                        </span>
+                      <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shadow-sm">
+                        <Award size={20} />
                       </div>
-                      <Crown size={15} className="text-amber-300 shrink-0" />
+                      <div>
+                        <h2 className="font-bold text-sm text-slate-800">
+                          Nilai Tim
+                        </h2>
+                        <p className="text-[11px] text-slate-500">
+                          Podium per tugas
+                        </p>
+                      </div>
                     </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="px-4 py-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-100 flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-bold text-slate-800">
-                      Selamat datang! 👋
-                    </p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Scan QR untuk mencatat kehadiran hari ini
-                    </p>
+
+                    <button
+                      onClick={() => navigateTo("leaderboard")}
+                      className="col-span-2 p-4 rounded-2xl bg-white hover:bg-amber-50/60 border border-slate-100 shadow-[0_8px_24px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_28px_rgba(245,158,11,0.12)] flex items-center justify-between active:scale-[0.98] transition"
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shadow-sm">
+                          <Trophy size={20} />
+                        </div>
+                        <div className="text-left">
+                          <h2 className="font-bold text-sm text-slate-800">
+                            Leaderboard Individu
+                          </h2>
+                          <p className="text-[11px] text-slate-500">
+                            Total nilai tugas + nilai kelompok
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight size={18} className="text-slate-400" />
+                    </button>
                   </div>
                 </div>
               )}
 
-              <button
-                onClick={() => navigateTo("absen")}
-                className="group w-full p-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-left flex items-center justify-between shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
-                    <QrCode size={25} className="text-white" />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-base text-white">
-                      Lakukan Absen
-                    </h2>
-                    <p className="text-xs text-indigo-100">
-                      Scan QR guru & verifikasi selfie
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight
-                  size={20}
-                  className="text-white/80 group-hover:translate-x-0.5 transition"
-                />
-              </button>
-
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  onClick={() => navigateTo("kelompok")}
-                  className="p-4 rounded-2xl bg-white hover:bg-emerald-50/70 border border-slate-200/90 shadow-sm text-left space-y-2.5 active:scale-[0.98] transition"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                    <Users size={20} />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-sm text-slate-800">
-                      Daftar Tim
-                    </h2>
-                    <p className="text-[11px] text-slate-500">
-                      Pilih tugas & anggota
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => navigateTo("nilai_kelompok")}
-                  className="p-4 rounded-2xl bg-white hover:bg-sky-50/70 border border-slate-200/90 shadow-sm text-left space-y-2.5 active:scale-[0.98] transition"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
-                    <Award size={20} />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-sm text-slate-800">
-                      Nilai Tim
-                    </h2>
-                    <p className="text-[11px] text-slate-500">
-                      Podium per tugas
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => navigateTo("leaderboard")}
-                  className="col-span-2 p-4 rounded-2xl bg-white hover:bg-amber-50/70 border border-slate-200/90 shadow-sm flex items-center justify-between active:scale-[0.98] transition"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                      <Trophy size={20} />
-                    </div>
-                    <div className="text-left">
-                      <h2 className="font-bold text-sm text-slate-800">
-                        Leaderboard Individu
-                      </h2>
-                      <p className="text-[11px] text-slate-500">
-                        Total nilai tugas + nilai kelompok
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight size={18} className="text-slate-400" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* KELAS DROPDOWN */}
-          {(menu === "leaderboard" ||
-            menu === "kelompok" ||
-            menu === "nilai_kelompok") && (
-            <div className="mb-4">
-              <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
-                Kelas Aktif
-              </label>
-              <select
-                value={selectedKelas}
-                onChange={(e) => setSelectedKelas(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
-              >
-                {daftarKelas.map((k) => (
-                  <option key={k.id_kelas} value={k.id_kelas}>
-                    {k.nama_kelas} ({k.tahun_ajaran})
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          {/* RIWAYAT SAYA */}
-          {menu === "riwayat" && (
-            <div className="space-y-4">
-              {!lastSiswa ? (
-                <div className="py-12 px-6 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-200 space-y-3">
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
-                    <History size={28} />
-                  </div>
-                  <h3 className="font-bold text-sm text-slate-800">
-                    Belum Ada Riwayat
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Lakukan absensi minimal 1 kali di HP ini agar riwayat
-                    kehadiran & nilai kamu otomatis tersimpan.
-                  </p>
-                  <button
-                    onClick={() => navigateTo("absen")}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+              {/* KELAS DROPDOWN */}
+              {(menu === "leaderboard" ||
+                menu === "kelompok" ||
+                menu === "nilai_kelompok") && (
+                <div className="mb-4">
+                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
+                    Kelas Aktif
+                  </label>
+                  <select
+                    value={selectedKelas}
+                    onChange={(e) => setSelectedKelas(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
                   >
-                    Scan QR Sekarang
-                  </button>
+                    {daftarKelas.map((k) => (
+                      <option key={k.id_kelas} value={k.id_kelas}>
+                        {k.nama_kelas} ({k.tahun_ajaran})
+                      </option>
+                    ))}
+                  </select>
                 </div>
-              ) : (
-                <>
-                  <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-3">
-                    <div className="flex items-center justify-between">
+              )}
+
+              {/* RIWAYAT SAYA */}
+              {menu === "riwayat" && (
+                <div className="space-y-4">
+                  {!lastSiswa ? (
+                    <div className="py-12 px-6 text-center rounded-3xl bg-slate-50 border border-dashed border-slate-200 shadow-inner space-y-3">
+                      <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shadow-sm">
+                        <History size={28} />
+                      </div>
+                      <h3 className="font-bold text-sm text-slate-800">
+                        Belum Ada Riwayat
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Lakukan absensi minimal 1 kali di HP ini agar riwayat
+                        kehadiran & nilai kamu otomatis tersimpan.
+                      </p>
+                      <button
+                        onClick={() => navigateTo("absen")}
+                        className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-[0_8px_20px_rgba(79,70,229,0.3)]"
+                      >
+                        Scan QR Sekarang
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="p-4 rounded-3xl bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 shadow-[0_10px_28px_rgba(79,70,229,0.08)] space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h2 className="font-bold text-slate-800 text-sm">
+                              {lastSiswa.nama_siswa}
+                            </h2>
+                            <p className="text-[11px] text-slate-500">
+                              {lastSiswa.nama_kelas} • NIS: {lastSiswa.nis}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-[10px] uppercase text-indigo-600 font-bold block">
+                              Total Poin
+                            </span>
+                            <span className="text-2xl font-black text-indigo-700">
+                              {riwayatData?.total_nilai ?? 0}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-indigo-100">
+                          <div className="bg-white px-3 py-2 rounded-xl border border-indigo-100/80 shadow-sm flex items-center justify-between">
+                            <span className="text-[10px] font-bold text-slate-500 uppercase">
+                              Rank Kelas
+                            </span>
+                            <span className="text-xs font-black text-emerald-600">
+                              {myRank.kelas
+                                ? `#${myRank.kelas} / ${myRank.totalKelas}`
+                                : "-"}
+                            </span>
+                          </div>
+                          <div className="bg-white px-3 py-2 rounded-xl border border-indigo-100/80 shadow-sm flex items-center justify-between">
+                            <span className="text-[10px] font-bold text-slate-500 uppercase">
+                              All Class
+                            </span>
+                            <span className="text-xs font-black text-amber-600">
+                              {myRank.all
+                                ? `#${myRank.all} / ${myRank.totalAll}`
+                                : "-"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {loadingData ? (
+                        <SkeletonList count={3} />
+                      ) : riwayatData ? (
+                        <>
+                          <div className="grid grid-cols-4 gap-2 text-center">
+                            {[
+                              {
+                                label: "Hadir",
+                                val: riwayatData.summary?.HADIR || 0,
+                                cls: "bg-emerald-50 text-emerald-700 border-emerald-200 shadow-sm",
+                              },
+                              {
+                                label: "Izin",
+                                val: riwayatData.summary?.IZIN || 0,
+                                cls: "bg-sky-50 text-sky-700 border-sky-200 shadow-sm",
+                              },
+                              {
+                                label: "Sakit",
+                                val: riwayatData.summary?.SAKIT || 0,
+                                cls: "bg-amber-50 text-amber-700 border-amber-200 shadow-sm",
+                              },
+                              {
+                                label: "Alfa",
+                                val:
+                                  (riwayatData.summary?.["TIDAK HADIR"] || 0) +
+                                  (riwayatData.summary?.ALFA || 0),
+                                cls: "bg-rose-50 text-rose-700 border-rose-200 shadow-sm",
+                              },
+                            ].map((b) => (
+                              <div
+                                key={b.label}
+                                className={`p-2.5 rounded-2xl border ${b.cls}`}
+                              >
+                                <span className="text-lg font-black block leading-none">
+                                  {b.val}
+                                </span>
+                                <span className="text-[10px] font-bold mt-1 block">
+                                  {b.label}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div>
+                            <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                              Riwayat Nilai Terbaru
+                            </h3>
+                            <div className="space-y-2">
+                              {(riwayatData.nilai || []).length > 0 ? (
+                                riwayatData.nilai.map((n, i) => (
+                                  <div
+                                    key={i}
+                                    className="px-4 py-3 rounded-2xl bg-white border border-slate-100 shadow-[0_4px_14px_rgba(15,23,42,0.04)] flex items-center justify-between text-xs"
+                                  >
+                                    <div className="min-w-0 pr-2">
+                                      <p className="font-semibold text-slate-800 truncate">
+                                        {n.keterangan || "Tugas"}
+                                      </p>
+                                      <p className="text-[10px] text-slate-400">
+                                        {n.tanggal}
+                                      </p>
+                                    </div>
+                                    <span className="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-700 font-bold shrink-0 shadow-sm">
+                                      +{safeNum(n.nilai)}
+                                    </span>
+                                  </div>
+                                ))
+                              ) : (
+                                <p className="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-2xl border border-dashed">
+                                  Belum ada nilai masuk.
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <p className="text-xs text-slate-400 text-center py-6">
+                          Riwayat belum tersedia.
+                        </p>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+
+              {/* ABSEN */}
+              {menu === "absen" && (
+                <div className="space-y-4">
+                  {step === "scan" && (
+                    <div className="space-y-4">
+                      <div className="relative rounded-3xl overflow-hidden bg-slate-900/5 border-2 border-dashed border-indigo-200 min-h-[270px] flex flex-col items-center justify-center p-4 shadow-inner">
+                        {scanning ? (
+                          <div
+                            id="qr-reader"
+                            className="w-full rounded-2xl overflow-hidden"
+                          />
+                        ) : (
+                          <div className="relative w-48 h-48 flex flex-col items-center justify-center">
+                            <span className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-indigo-600 rounded-tl-xl" />
+                            <span className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-indigo-600 rounded-tr-xl" />
+                            <span className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-indigo-600 rounded-bl-xl" />
+                            <span className="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-indigo-600 rounded-br-xl" />
+                            <div className="w-16 h-16 rounded-2xl bg-indigo-100 flex items-center justify-center shadow-[0_8px_20px_rgba(79,70,229,0.2)]">
+                              <QrCode size={34} className="text-indigo-600" />
+                            </div>
+                            <p className="text-[11px] font-medium text-slate-500 mt-3 text-center px-2">
+                              Arahkan kamera belakang ke QR Code guru
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                      {scanError && (
+                        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs">
+                          {scanError}
+                        </div>
+                      )}
+                      {!scanning ? (
+                        <button
+                          onClick={startScanner}
+                          className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_12px_26px_rgba(79,70,229,0.32)] active:scale-[0.98] transition"
+                        >
+                          <Camera size={18} /> Buka Kamera & Scan QR
+                        </button>
+                      ) : (
+                        <button
+                          onClick={stopScanner}
+                          className="w-full py-3 rounded-2xl bg-slate-200 text-slate-700 font-semibold text-sm"
+                        >
+                          Tutup Kamera
+                        </button>
+                      )}
+                      <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+                        <ShieldCheck size={14} /> 1 perangkat hanya dapat absen
+                        1x per sesi
+                      </div>
+                    </div>
+                  )}
+
+                  {step === "form" && (
+                    <form onSubmit={handleSubmitAbsen} className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            stopCamera();
+                            setStep("scan");
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500"
+                        >
+                          <ArrowLeft size={14} /> Scan ulang
+                        </button>
+                        <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold shadow-sm">
+                          {qrData?.nama_kelas || qrData?.id_kelas}
+                        </span>
+                      </div>
                       <div>
-                        <h2 className="font-bold text-slate-800 text-sm">
-                          {lastSiswa.nama_siswa}
+                        <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-1.5">
+                          <UserCheck size={14} className="text-indigo-600" />{" "}
+                          Pilih Nama Kamu
+                        </label>
+                        <select
+                          value={selectedSiswaId}
+                          onChange={(e) => setSelectedSiswaId(e.target.value)}
+                          required
+                          className="w-full px-3.5 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500"
+                        >
+                          <option value="">-- Pilih nama kamu --</option>
+                          {daftarSiswaAbsen.map((s) => (
+                            <option key={s.id_siswa} value={s.id_siswa}>
+                              {s.nama_siswa} ({s.nis})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-1.5">
+                          <Camera size={14} className="text-indigo-600" /> Foto
+                          Selfie Verifikasi
+                        </label>
+                        <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner">
+                          {fotoBase64 ? (
+                            <img
+                              src={fotoBase64}
+                              alt="Selfie"
+                              className="w-full object-cover"
+                            />
+                          ) : cameraActive ? (
+                            <video
+                              ref={videoRef}
+                              autoPlay
+                              playsInline
+                              muted
+                              className="w-full object-cover scale-x-[-1]"
+                            />
+                          ) : (
+                            <div className="py-12 text-center text-xs text-slate-400">
+                              Kamera depan belum aktif
+                            </div>
+                          )}
+                        </div>
+                        <canvas ref={canvasRef} className="hidden" />
+                        <div className="mt-2.5 flex gap-2">
+                          {!cameraActive && !fotoBase64 && (
+                            <button
+                              type="button"
+                              onClick={startCamera}
+                              className="w-full py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-700 text-xs font-semibold"
+                            >
+                              Aktifkan Kamera Depan
+                            </button>
+                          )}
+                          {cameraActive && (
+                            <button
+                              type="button"
+                              onClick={captureSelfie}
+                              className="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-md"
+                            >
+                              📸 Jepret Selfie
+                            </button>
+                          )}
+                          {fotoBase64 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setFotoBase64("");
+                                startCamera();
+                              }}
+                              className="w-full py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-700 text-xs font-semibold"
+                            >
+                              Foto Ulang
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={submitting || !selectedSiswaId || !fotoBase64}
+                        className="w-full py-3.5 rounded-2xl bg-indigo-600 disabled:opacity-40 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-[0_12px_26px_rgba(79,70,229,0.3)]"
+                      >
+                        <Send size={16} />{" "}
+                        {submitting
+                          ? "Mengunggah foto & absen..."
+                          : "Kirim Absensi Sekarang"}
+                      </button>
+                    </form>
+                  )}
+
+                  {step === "success" && (
+                    <div className="text-center py-6 space-y-4">
+                      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50 shadow-lg">
+                        <CheckCircle2 size={42} />
+                      </div>
+                      <div>
+                        <h2 className="text-xl font-extrabold text-slate-800">
+                          Absensi Berhasil!
                         </h2>
-                        <p className="text-[11px] text-slate-500">
-                          {lastSiswa.nama_kelas} • NIS: {lastSiswa.nis}
+                        <p className="text-xs text-slate-500 mt-1">
+                          Kehadiran & bukti selfie sudah terkirim.
                         </p>
                       </div>
-                      <div className="text-right">
-                        <span className="text-[10px] uppercase text-indigo-600 font-bold block">
-                          Total Poin
-                        </span>
-                        <span className="text-2xl font-black text-indigo-700">
-                          {riwayatData?.total_nilai ?? 0}
-                        </span>
+                      <div className="p-4 rounded-2xl bg-white border border-slate-100 shadow-md text-left text-xs space-y-2.5">
+                        <div className="flex justify-between">
+                          <span className="text-slate-500">Nama</span>
+                          <span className="font-bold text-slate-800">
+                            {successInfo?.nama_siswa}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-slate-500">Kelas</span>
+                          <span className="font-semibold text-indigo-600">
+                            {successInfo?.nama_kelas}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-slate-500">Waktu</span>
+                          <span className="font-mono font-semibold text-emerald-600">
+                            {successInfo?.tanggal} • {successInfo?.jam}
+                          </span>
+                        </div>
                       </div>
+                      <button
+                        onClick={() => navigateTo("riwayat")}
+                        className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(16,185,129,0.3)]"
+                      >
+                        <History size={15} /> Lihat Riwayat & Nilai Saya
+                      </button>
+                      <button
+                        onClick={() => navigateTo("home")}
+                        className="w-full py-2.5 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold"
+                      >
+                        Kembali ke Home
+                      </button>
                     </div>
+                  )}
+                </div>
+              )}
 
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-indigo-200/70">
-                      <div className="bg-white px-3 py-2 rounded-xl border border-indigo-100 flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-500 uppercase">
-                          Rank Kelas
-                        </span>
-                        <span className="text-xs font-black text-emerald-600">
-                          {myRank.kelas
-                            ? `#${myRank.kelas} / ${myRank.totalKelas}`
-                            : "-"}
-                        </span>
-                      </div>
-                      <div className="bg-white px-3 py-2 rounded-xl border border-indigo-100 flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-500 uppercase">
-                          All Class
-                        </span>
-                        <span className="text-xs font-black text-amber-600">
-                          {myRank.all
-                            ? `#${myRank.all} / ${myRank.totalAll}`
-                            : "-"}
-                        </span>
-                      </div>
-                    </div>
+              {/* LEADERBOARD */}
+              {menu === "leaderboard" && (
+                <div className="space-y-4">
+                  <div className="flex rounded-2xl bg-slate-100/90 p-1 text-xs font-bold shadow-inner">
+                    <button
+                      onClick={() => setRankScope("kelas")}
+                      className={`flex-1 py-2 rounded-xl transition-all duration-200 ${
+                        rankScope === "kelas"
+                          ? "bg-white text-indigo-600 shadow-[0_4px_12px_rgba(15,23,42,0.08)]"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      Per Kelas
+                    </button>
+                    <button
+                      onClick={() => setRankScope("semua")}
+                      className={`flex-1 py-2 rounded-xl transition-all duration-200 ${
+                        rankScope === "semua"
+                          ? "bg-white text-indigo-600 shadow-[0_4px_12px_rgba(15,23,42,0.08)]"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      Semua Kelas
+                    </button>
                   </div>
-
                   {loadingData ? (
-                    <SkeletonList count={3} />
-                  ) : riwayatData ? (
+                    <SkeletonList count={5} />
+                  ) : leaderboard.length === 0 ? (
+                    <p className="text-xs text-slate-400 text-center py-10 bg-slate-50 rounded-2xl border border-dashed">
+                      Belum ada data nilai untuk ditampilkan.
+                    </p>
+                  ) : (
                     <>
-                      <div className="grid grid-cols-4 gap-2 text-center">
-                        {[
-                          {
-                            label: "Hadir",
-                            val: riwayatData.summary?.HADIR || 0,
-                            cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
-                          },
-                          {
-                            label: "Izin",
-                            val: riwayatData.summary?.IZIN || 0,
-                            cls: "bg-sky-50 text-sky-700 border-sky-200",
-                          },
-                          {
-                            label: "Sakit",
-                            val: riwayatData.summary?.SAKIT || 0,
-                            cls: "bg-amber-50 text-amber-700 border-amber-200",
-                          },
-                          {
-                            label: "Alfa",
-                            val:
-                              (riwayatData.summary?.["TIDAK HADIR"] || 0) +
-                              (riwayatData.summary?.ALFA || 0),
-                            cls: "bg-rose-50 text-rose-700 border-rose-200",
-                          },
-                        ].map((b) => (
+                      <PodiumTop3
+                        items={leaderboard.slice(0, 3)}
+                        type="siswa"
+                      />
+                      <div className="space-y-2.5">
+                        {leaderboard.slice(3).map((row, idx) => (
                           <div
-                            key={b.label}
-                            className={`p-2.5 rounded-xl border ${b.cls}`}
+                            key={`${row.id_kelas}-${row.id_siswa}`}
+                            className="px-4 py-3 rounded-2xl border bg-white border-slate-100 shadow-[0_6px_18px_rgba(15,23,42,0.04)] flex items-center justify-between text-xs"
                           >
-                            <span className="text-lg font-black block leading-none">
-                              {b.val}
-                            </span>
-                            <span className="text-[10px] font-bold mt-1 block">
-                              {b.label}
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="font-black w-7 text-center text-slate-400 shrink-0">
+                                #{idx + 4}
+                              </span>
+                              <div className="min-w-0">
+                                <p className="font-bold text-slate-800 text-sm truncate">
+                                  {row.nama_siswa}
+                                </p>
+                                <p className="text-[11px] text-slate-500">
+                                  {rankScope === "semua"
+                                    ? `${row.nama_kelas} • `
+                                    : ""}
+                                  {row.jumlah_tugas} penilaian
+                                </p>
+                              </div>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-700 font-bold text-sm shadow-sm">
+                              {row.total_nilai}
                             </span>
                           </div>
                         ))}
                       </div>
-
-                      <div>
-                        <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
-                          Riwayat Nilai Terbaru
-                        </h3>
-                        <div className="space-y-2">
-                          {(riwayatData.nilai || []).length > 0 ? (
-                            riwayatData.nilai.map((n, i) => (
-                              <div
-                                key={i}
-                                className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs"
-                              >
-                                <div className="min-w-0 pr-2">
-                                  <p className="font-semibold text-slate-800 truncate">
-                                    {n.keterangan || "Tugas"}
-                                  </p>
-                                  <p className="text-[10px] text-slate-400">
-                                    {n.tanggal}
-                                  </p>
-                                </div>
-                                <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 font-bold shrink-0">
-                                  +{safeNum(n.nilai)}
-                                </span>
-                              </div>
-                            ))
-                          ) : (
-                            <p className="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-dashed">
-                              Belum ada nilai masuk.
-                            </p>
-                          )}
-                        </div>
-                      </div>
                     </>
-                  ) : (
-                    <p className="text-xs text-slate-400 text-center py-6">
-                      Riwayat belum tersedia.
-                    </p>
                   )}
-                </>
-              )}
-            </div>
-          )}
-
-          {/* ABSEN */}
-          {menu === "absen" && (
-            <div className="space-y-4">
-              {step === "scan" && (
-                <div className="space-y-4">
-                  <div className="relative rounded-3xl overflow-hidden bg-slate-900/5 border-2 border-dashed border-indigo-200 min-h-[270px] flex flex-col items-center justify-center p-4">
-                    {scanning ? (
-                      <div
-                        id="qr-reader"
-                        className="w-full rounded-2xl overflow-hidden"
-                      />
-                    ) : (
-                      <div className="relative w-48 h-48 flex flex-col items-center justify-center">
-                        <span className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-indigo-600 rounded-tl-xl" />
-                        <span className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-indigo-600 rounded-tr-xl" />
-                        <span className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-indigo-600 rounded-bl-xl" />
-                        <span className="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-indigo-600 rounded-br-xl" />
-                        <div className="w-16 h-16 rounded-2xl bg-indigo-100 flex items-center justify-center shadow-sm">
-                          <QrCode size={34} className="text-indigo-600" />
-                        </div>
-                        <p className="text-[11px] font-medium text-slate-500 mt-3 text-center px-2">
-                          Arahkan kamera belakang ke QR Code guru
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                  {scanError && (
-                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs">
-                      {scanError}
-                    </div>
-                  )}
-                  {!scanning ? (
-                    <button
-                      onClick={startScanner}
-                      className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition"
-                    >
-                      <Camera size={18} /> Buka Kamera & Scan QR
-                    </button>
-                  ) : (
-                    <button
-                      onClick={stopScanner}
-                      className="w-full py-3 rounded-2xl bg-slate-200 text-slate-700 font-semibold text-sm"
-                    >
-                      Tutup Kamera
-                    </button>
-                  )}
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-                    <ShieldCheck size={14} /> 1 perangkat hanya dapat absen 1x
-                    per sesi
-                  </div>
                 </div>
               )}
 
-              {step === "form" && (
-                <form onSubmit={handleSubmitAbsen} className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        stopCamera();
-                        setStep("scan");
-                      }}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500"
-                    >
-                      <ArrowLeft size={14} /> Scan ulang
-                    </button>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">
-                      {qrData?.nama_kelas || qrData?.id_kelas}
-                    </span>
-                  </div>
-                  <div>
-                    <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-1.5">
-                      <UserCheck size={14} className="text-indigo-600" /> Pilih
-                      Nama Kamu
+              {/* KELOMPOK */}
+              {menu === "kelompok" && (
+                <div className="space-y-3">
+                  {loadingData ? (
+                    <SkeletonList count={4} />
+                  ) : !selectedTugasMenuSiswa ? (
+                    daftarTugasMenuSiswa.length === 0 ? (
+                      <p className="text-xs text-slate-400 text-center py-10 bg-slate-50 rounded-2xl border border-dashed">
+                        Belum ada kelompok tugas di kelas ini.
+                      </p>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {daftarTugasMenuSiswa.map((t) => (
+                          <button
+                            key={t.nama_tugas}
+                            type="button"
+                            onClick={() =>
+                              setSelectedTugasMenuSiswa(t.nama_tugas)
+                            }
+                            className="w-full text-left p-4 rounded-2xl bg-white hover:bg-emerald-50/60 border border-slate-100 shadow-[0_6px_20px_rgba(15,23,42,0.05)] flex items-center justify-between gap-3 active:scale-[0.98] transition"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-sm">
+                                <FolderOpen size={18} />
+                              </div>
+                              <div className="min-w-0">
+                                <h3 className="font-bold text-sm text-slate-800 truncate">
+                                  {t.nama_tugas}
+                                </h3>
+                                <p className="text-[11px] text-slate-500">
+                                  {t.jumlah_kelompok} kelompok
+                                </p>
+                              </div>
+                            </div>
+                            <ChevronRight
+                              size={18}
+                              className="text-slate-400"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedTugasMenuSiswa(null);
+                            setSearchKelompok("");
+                          }}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-slate-700 text-xs font-semibold"
+                        >
+                          <ArrowLeft size={14} /> Daftar Tugas
+                        </button>
+                        <span className="text-xs font-bold text-emerald-700 truncate">
+                          {selectedTugasMenuSiswa}
+                        </span>
+                      </div>
+                      <div className="relative">
+                        <Search
+                          size={14}
+                          className="absolute left-3.5 top-3 text-slate-400"
+                        />
+                        <input
+                          type="text"
+                          placeholder="Cari nama kamu atau kelompok..."
+                          value={searchKelompok}
+                          onChange={(e) => setSearchKelompok(e.target.value)}
+                          className="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                      </div>
+                      <div className="space-y-2.5">
+                        {kelompokDalamTugasSiswa.map((k) => {
+                          const detail = getKelompokDetailById(k.id_kelompok);
+                          return (
+                            <button
+                              key={k.id_kelompok}
+                              type="button"
+                              onClick={() => setActiveKelompokModal(detail)}
+                              className="w-full text-left p-4 rounded-2xl bg-white border border-slate-100 shadow-[0_6px_18px_rgba(15,23,42,0.05)] flex items-center justify-between gap-3 active:scale-[0.98] transition"
+                            >
+                              <div className="space-y-1 min-w-0">
+                                <h3 className="font-bold text-sm text-slate-800">
+                                  {detail.nama_kelompok}
+                                </h3>
+                                <p className="text-[11px] text-slate-500 line-clamp-1">
+                                  {detail.anggota.map((a) => a.nama).join(", ")}
+                                </p>
+                              </div>
+                              <span className="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-600 font-bold text-xs shrink-0 shadow-sm">
+                                {detail.total_nilai} pts
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {/* NILAI KELOMPOK */}
+              {menu === "nilai_kelompok" && (
+                <div className="space-y-4">
+                  <div className="p-3.5 rounded-2xl bg-sky-50/90 border border-sky-100 shadow-sm">
+                    <label className="text-[10px] font-bold text-sky-700 uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
+                      <ClipboardList size={13} /> Pilih Tugas
                     </label>
                     <select
-                      value={selectedSiswaId}
-                      onChange={(e) => setSelectedSiswaId(e.target.value)}
-                      required
-                      className="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500"
+                      value={selectedTugasKelompok}
+                      onChange={(e) => setSelectedTugasKelompok(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-sky-200 text-sm font-semibold outline-none focus:ring-2 focus:ring-sky-400"
                     >
-                      <option value="">-- Pilih nama kamu --</option>
-                      {daftarSiswaAbsen.map((s) => (
-                        <option key={s.id_siswa} value={s.id_siswa}>
-                          {s.nama_siswa} ({s.nis})
+                      <option value="ALL">Semua Tugas</option>
+                      {daftarTugasKelompok.map((tugas) => (
+                        <option key={tugas} value={tugas}>
+                          {tugas}
                         </option>
                       ))}
                     </select>
                   </div>
-                  <div>
-                    <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-1.5">
-                      <Camera size={14} className="text-indigo-600" /> Foto
-                      Selfie Verifikasi
-                    </label>
-                    <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
-                      {fotoBase64 ? (
-                        <img
-                          src={fotoBase64}
-                          alt="Selfie"
-                          className="w-full object-cover"
-                        />
-                      ) : cameraActive ? (
-                        <video
-                          ref={videoRef}
-                          autoPlay
-                          playsInline
-                          muted
-                          className="w-full object-cover scale-x-[-1]"
-                        />
-                      ) : (
-                        <div className="py-12 text-center text-xs text-slate-400">
-                          Kamera depan belum aktif
-                        </div>
-                      )}
-                    </div>
-                    <canvas ref={canvasRef} className="hidden" />
-                    <div className="mt-2.5 flex gap-2">
-                      {!cameraActive && !fotoBase64 && (
-                        <button
-                          type="button"
-                          onClick={startCamera}
-                          className="w-full py-2.5 rounded-xl bg-slate-100 border text-slate-700 text-xs font-semibold"
-                        >
-                          Aktifkan Kamera Depan
-                        </button>
-                      )}
-                      {cameraActive && (
-                        <button
-                          type="button"
-                          onClick={captureSelfie}
-                          className="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"
-                        >
-                          📸 Jepret Selfie
-                        </button>
-                      )}
-                      {fotoBase64 && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setFotoBase64("");
-                            startCamera();
-                          }}
-                          className="w-full py-2.5 rounded-xl bg-slate-100 border text-slate-700 text-xs font-semibold"
-                        >
-                          Foto Ulang
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={submitting || !selectedSiswaId || !fotoBase64}
-                    className="w-full py-3.5 rounded-2xl bg-indigo-600 disabled:opacity-40 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20"
-                  >
-                    <Send size={16} />{" "}
-                    {submitting
-                      ? "Mengunggah foto & absen..."
-                      : "Kirim Absensi Sekarang"}
-                  </button>
-                </form>
-              )}
-
-              {step === "success" && (
-                <div className="text-center py-6 space-y-4">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50">
-                    <CheckCircle2 size={42} />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-extrabold text-slate-800">
-                      Absensi Berhasil!
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-1">
-                      Kehadiran & bukti selfie sudah terkirim.
+                  {loadingData ? (
+                    <SkeletonList count={4} />
+                  ) : leaderboardKelompok.length === 0 ? (
+                    <p className="text-xs text-slate-400 text-center py-10 bg-slate-50 rounded-2xl border border-dashed">
+                      Belum ada nilai kelompok.
                     </p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-2.5">
-                    <div className="flex justify-between">
-                      <span className="text-slate-500">Nama</span>
-                      <span className="font-bold text-slate-800">
-                        {successInfo?.nama_siswa}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-500">Kelas</span>
-                      <span className="font-semibold text-indigo-600">
-                        {successInfo?.nama_kelas}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-500">Waktu</span>
-                      <span className="font-mono font-semibold text-emerald-600">
-                        {successInfo?.tanggal} • {successInfo?.jam}
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => navigateTo("riwayat")}
-                    className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2"
-                  >
-                    <History size={15} /> Lihat Riwayat & Nilai Saya
-                  </button>
-                  <button
-                    onClick={() => navigateTo("home")}
-                    className="w-full py-2.5 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold"
-                  >
-                    Kembali ke Home
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* LEADERBOARD */}
-          {menu === "leaderboard" && (
-            <div className="space-y-4">
-              <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
-                <button
-                  onClick={() => setRankScope("kelas")}
-                  className={`flex-1 py-2 rounded-lg transition ${
-                    rankScope === "kelas"
-                      ? "bg-white text-indigo-600 shadow-sm"
-                      : "text-slate-500"
-                  }`}
-                >
-                  Per Kelas
-                </button>
-                <button
-                  onClick={() => setRankScope("semua")}
-                  className={`flex-1 py-2 rounded-lg transition ${
-                    rankScope === "semua"
-                      ? "bg-white text-indigo-600 shadow-sm"
-                      : "text-slate-500"
-                  }`}
-                >
-                  Semua Kelas
-                </button>
-              </div>
-              {loadingData ? (
-                <SkeletonList count={5} />
-              ) : leaderboard.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-10 bg-slate-50 rounded-2xl border border-dashed">
-                  Belum ada data nilai untuk ditampilkan.
-                </p>
-              ) : (
-                <>
-                  <PodiumTop3 items={leaderboard.slice(0, 3)} type="siswa" />
-                  <div className="space-y-2">
-                    {leaderboard.slice(3).map((row, idx) => (
-                      <div
-                        key={`${row.id_kelas}-${row.id_siswa}`}
-                        className="px-3.5 py-3 rounded-2xl border bg-white border-slate-200 flex items-center justify-between text-xs"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="font-black w-7 text-center text-slate-400 shrink-0">
-                            #{idx + 4}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-bold text-slate-800 text-sm truncate">
-                              {row.nama_siswa}
-                            </p>
-                            <p className="text-[11px] text-slate-500">
-                              {rankScope === "semua"
-                                ? `${row.nama_kelas} • `
-                                : ""}
-                              {row.jumlah_tugas} penilaian
-                            </p>
-                          </div>
-                        </div>
-                        <span className="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-700 font-bold text-sm">
-                          {row.total_nilai}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-
-          {/* KELOMPOK */}
-          {menu === "kelompok" && (
-            <div className="space-y-3">
-              {loadingData ? (
-                <SkeletonList count={4} />
-              ) : !selectedTugasMenuSiswa ? (
-                daftarTugasMenuSiswa.length === 0 ? (
-                  <p className="text-xs text-slate-400 text-center py-10 bg-slate-50 rounded-2xl border border-dashed">
-                    Belum ada kelompok tugas di kelas ini.
-                  </p>
-                ) : (
-                  <div className="space-y-2.5">
-                    {daftarTugasMenuSiswa.map((t) => (
-                      <button
-                        key={t.nama_tugas}
-                        type="button"
-                        onClick={() => setSelectedTugasMenuSiswa(t.nama_tugas)}
-                        className="w-full text-left p-4 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 flex items-center justify-between gap-3 active:scale-[0.98] transition"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                            <FolderOpen size={18} />
-                          </div>
-                          <div className="min-w-0">
-                            <h3 className="font-bold text-sm text-slate-800 truncate">
-                              {t.nama_tugas}
-                            </h3>
-                            <p className="text-[11px] text-slate-500">
-                              {t.jumlah_kelompok} kelompok
-                            </p>
-                          </div>
-                        </div>
-                        <ChevronRight size={18} className="text-slate-400" />
-                      </button>
-                    ))}
-                  </div>
-                )
-              ) : (
-                <>
-                  <div className="flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedTugasMenuSiswa(null);
-                        setSearchKelompok("");
-                      }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold"
-                    >
-                      <ArrowLeft size={14} /> Daftar Tugas
-                    </button>
-                    <span className="text-xs font-bold text-emerald-700 truncate">
-                      {selectedTugasMenuSiswa}
-                    </span>
-                  </div>
-                  <div className="relative">
-                    <Search
-                      size={14}
-                      className="absolute left-3 top-3 text-slate-400"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Cari nama kamu atau kelompok..."
-                      value={searchKelompok}
-                      onChange={(e) => setSearchKelompok(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:ring-2 focus:ring-emerald-500"
-                    />
-                  </div>
-                  <div className="space-y-2.5">
-                    {kelompokDalamTugasSiswa.map((k) => {
-                      const detail = getKelompokDetailById(k.id_kelompok);
-                      return (
-                        <button
-                          key={k.id_kelompok}
-                          type="button"
-                          onClick={() => setActiveKelompokModal(detail)}
-                          className="w-full text-left p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3 active:scale-[0.98] transition"
-                        >
-                          <div className="space-y-1 min-w-0">
-                            <h3 className="font-bold text-sm text-slate-800">
-                              {detail.nama_kelompok}
-                            </h3>
-                            <p className="text-[11px] text-slate-500 line-clamp-1">
-                              {detail.anggota.map((a) => a.nama).join(", ")}
-                            </p>
-                          </div>
-                          <span className="px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-600 font-bold text-xs shrink-0">
-                            {detail.total_nilai} pts
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-
-          {/* NILAI KELOMPOK */}
-          {menu === "nilai_kelompok" && (
-            <div className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-100">
-                <label className="text-[10px] font-bold text-sky-700 uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
-                  <ClipboardList size={13} /> Pilih Tugas
-                </label>
-                <select
-                  value={selectedTugasKelompok}
-                  onChange={(e) => setSelectedTugasKelompok(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-white border border-sky-200 text-sm font-semibold outline-none focus:ring-2 focus:ring-sky-400"
-                >
-                  <option value="ALL">Semua Tugas</option>
-                  {daftarTugasKelompok.map((tugas) => (
-                    <option key={tugas} value={tugas}>
-                      {tugas}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              {loadingData ? (
-                <SkeletonList count={4} />
-              ) : leaderboardKelompok.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-10 bg-slate-50 rounded-2xl border border-dashed">
-                  Belum ada nilai kelompok.
-                </p>
-              ) : (
-                <>
-                  <PodiumTop3
-                    items={leaderboardKelompok.slice(0, 3)}
-                    type="kelompok"
-                    onSelect={(item) =>
-                      setActiveKelompokModal(
-                        getKelompokDetailById(item.id_kelompok)
-                      )
-                    }
-                  />
-                  <div className="space-y-2">
-                    {leaderboardKelompok.slice(3).map((row, idx) => (
-                      <button
-                        key={row.id_kelompok}
-                        type="button"
-                        onClick={() =>
+                  ) : (
+                    <>
+                      <PodiumTop3
+                        items={leaderboardKelompok.slice(0, 3)}
+                        type="kelompok"
+                        onSelect={(item) =>
                           setActiveKelompokModal(
-                            getKelompokDetailById(row.id_kelompok)
+                            getKelompokDetailById(item.id_kelompok)
                           )
                         }
-                        className="w-full text-left px-4 py-3.5 rounded-2xl border bg-white border-slate-200 flex items-center justify-between active:scale-[0.98] transition"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="font-black w-7 text-center text-slate-400">
-                            #{idx + 4}
-                          </span>
-                          <div className="min-w-0">
-                            <span className="text-[10px] font-bold uppercase text-indigo-600 block truncate">
-                              {row.nama_tugas}
+                      />
+                      <div className="space-y-2.5">
+                        {leaderboardKelompok.slice(3).map((row, idx) => (
+                          <button
+                            key={row.id_kelompok}
+                            type="button"
+                            onClick={() =>
+                              setActiveKelompokModal(
+                                getKelompokDetailById(row.id_kelompok)
+                              )
+                            }
+                            className="w-full text-left px-4 py-3.5 rounded-2xl border bg-white border-slate-100 shadow-[0_6px_18px_rgba(15,23,42,0.04)] flex items-center justify-between active:scale-[0.98] transition"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="font-black w-7 text-center text-slate-400">
+                                #{idx + 4}
+                              </span>
+                              <div className="min-w-0">
+                                <span className="text-[10px] font-bold uppercase text-indigo-600 block truncate">
+                                  {row.nama_tugas}
+                                </span>
+                                <p className="font-bold text-slate-800 text-sm truncate">
+                                  {row.nama_kelompok}
+                                </p>
+                              </div>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-700 font-bold text-sm shadow-sm">
+                              {row.total_nilai}
                             </span>
-                            <p className="font-bold text-slate-800 text-sm truncate">
-                              {row.nama_kelompok}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-700 font-bold text-sm">
-                          {row.total_nilai}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </>
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
               )}
-            </div>
+            </>
           )}
         </div>
       </div>
 
-      {/* Bottom Navigation Bar — DI LUAR Main App Card agar fixed 100% nempel ke layar */}
-      <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 pt-2 pb-3 flex items-center justify-around sm:rounded-t-3xl shadow-[0_-8px_30px_rgba(15,23,42,0.08)]">
+      {/* Floating Glass Pill Navbar — DI LUAR Main App Card */}
+      <nav className="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[424px] z-40 bg-white/90 backdrop-blur-xl border border-white/80 rounded-[28px] px-2 py-2 flex items-center justify-around shadow-[0_14px_40px_rgba(15,23,42,0.16),0_2px_8px_rgba(79,70,229,0.08)]">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active =
@@ -1716,13 +1814,19 @@ export default function App() {
               <button
                 key={item.key}
                 onClick={() => navigateTo(item.key)}
-                className="flex flex-col items-center -mt-6 active:scale-95 transition"
+                className="flex flex-col items-center -mt-7 active:scale-90 transition-transform duration-200"
               >
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-500/35 flex items-center justify-center border-4 border-white">
+                <div
+                  className={`w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 text-white flex items-center justify-center border-4 border-white transition-all duration-300 ${
+                    active
+                      ? "shadow-[0_10px_28px_rgba(79,70,229,0.55)] scale-105 ring-4 ring-indigo-500/20"
+                      : "shadow-[0_8px_22px_rgba(79,70,229,0.38)]"
+                  }`}
+                >
                   <Icon size={24} />
                 </div>
                 <span
-                  className={`text-[10px] font-bold mt-1 ${
+                  className={`text-[10px] font-bold mt-1 transition-colors ${
                     active ? "text-indigo-600" : "text-slate-500"
                   }`}
                 >
@@ -1735,14 +1839,23 @@ export default function App() {
             <button
               key={item.key}
               onClick={() => navigateTo(item.key)}
-              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition ${
+              className={`relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-2xl transition-all duration-300 active:scale-95 ${
                 active
-                  ? "text-indigo-600"
-                  : "text-slate-400 hover:text-slate-600"
+                  ? "text-indigo-600 bg-indigo-50/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_4px_12px_rgba(79,70,229,0.12)]"
+                  : "text-slate-400 hover:text-slate-600 hover:bg-slate-50/80"
               }`}
             >
-              <Icon size={20} strokeWidth={active ? 2.5 : 2} />
+              <Icon
+                size={20}
+                strokeWidth={active ? 2.6 : 2}
+                className={`transition-transform duration-300 ${
+                  active ? "-translate-y-0.5" : ""
+                }`}
+              />
               <span className="text-[10px] font-bold">{item.label}</span>
+              {active && (
+                <span className="w-1 h-1 rounded-full bg-indigo-600 mt-0.5 shadow-[0_0_6px_rgba(79,70,229,0.7)]" />
+              )}
             </button>
           );
         })}
@@ -1751,14 +1864,14 @@ export default function App() {
       {/* Modal Detail Kelompok */}
       {activeKelompokModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setActiveKelompokModal(null)}
         >
           <div
             className="w-full max-w-md bg-white rounded-t-[28px] sm:rounded-[28px] shadow-2xl overflow-hidden max-h-[85vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-center justify-between shadow-md">
               <div>
                 <h2 className="text-lg font-bold">
                   {activeKelompokModal.nama_kelompok}
@@ -1769,13 +1882,13 @@ export default function App() {
               </div>
               <button
                 onClick={() => setActiveKelompokModal(null)}
-                className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"
+                className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition"
               >
                 <X size={18} />
               </button>
             </div>
             <div className="p-5 space-y-5 overflow-y-auto">
-              <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 shadow-sm flex items-center justify-between">
                 <span className="text-xs uppercase text-indigo-600 font-bold">
                   Total Nilai
                 </span>
@@ -1787,7 +1900,7 @@ export default function App() {
                 {activeKelompokModal.anggota.map((a) => (
                   <div
                     key={a.id}
-                    className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100"
+                    className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100 shadow-sm"
                   >
                     <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center shrink-0">
                       {getInitials(a.nama)}
@@ -1807,7 +1920,7 @@ export default function App() {
                 {activeKelompokModal.riwayat.map((r, i) => (
                   <div
                     key={i}
-                    className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between"
+                    className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100 shadow-sm flex items-center justify-between"
                   >
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5 truncate">
@@ -1818,7 +1931,7 @@ export default function App() {
                         <Calendar size={11} /> {r.tanggal || "-"}
                       </p>
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-bold text-sm">
+                    <span className="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-bold text-sm shadow-sm">
                       +{safeNum(r.nilai)}
                     </span>
                   </div>
