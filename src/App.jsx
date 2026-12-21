@@ -27,6 +27,20 @@ import {
 
 const SCRIPT_URL = (import.meta.env.VITE_SCRIPT_URL || "").trim();
 
+function sanitizeSearch(val = "") {
+  return String(val).replace(/[<>{}]/g, "").slice(0, 60);
+}
+
+async function safeFetch(url, options = {}, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
+
 function parseTugasAndKelompok(namaKelompok = "") {
   const str = String(namaKelompok);
   const sep = " - ";
@@ -272,7 +286,6 @@ export default function App() {
   const [submitting, setSubmitting] = useState(false);
   const [successInfo, setSuccessInfo] = useState(null);
 
-  // Proteksi dasar anti-screenshot, anti-copy & auto-blur
   useEffect(() => {
     const onBlur = () => setIsBlurred(true);
     const onFocus = () => setIsBlurred(false);
@@ -323,16 +336,14 @@ export default function App() {
 
   async function loadKelas() {
     try {
-      const res = await fetch(`${SCRIPT_URL}?action=get_kelas`);
+      const res = await safeFetch(`${SCRIPT_URL}?action=get_kelas`);
       const data = await res.json();
       const list = Array.isArray(data) ? data : [];
       setDaftarKelas(list);
       if (list.length > 0 && !selectedKelas) {
         setSelectedKelas(String(list[0].id_kelas));
       }
-    } catch {
-      // ignore
-    }
+    } catch {}
   }
 
   useEffect(() => {
@@ -350,8 +361,8 @@ export default function App() {
     if (!profile) return;
     try {
       const [resNilai, resSiswa] = await Promise.all([
-        fetch(`${SCRIPT_URL}?action=get_nilai&id_kelas=ALL`),
-        fetch(`${SCRIPT_URL}?action=get_siswa`),
+        safeFetch(`${SCRIPT_URL}?action=get_nilai&id_kelas=ALL`),
+        safeFetch(`${SCRIPT_URL}?action=get_siswa`),
       ]);
       const [dNilai, dSiswa] = await Promise.all([
         resNilai.json(),
@@ -418,16 +429,14 @@ export default function App() {
         all: idxAll !== -1 ? idxAll + 1 : null,
         totalAll: rankedAll.length,
       });
-    } catch {
-      // ignore
-    }
+    } catch {}
   }
 
   async function loadRiwayatSaya(profile = lastSiswa) {
     if (!profile?.id_siswa) return;
     setLoadingData(true);
     try {
-      const res = await fetch(
+      const res = await safeFetch(
         `${SCRIPT_URL}?action=get_riwayat_siswa&id_siswa=${encodeURIComponent(
           profile.id_siswa
         )}&id_kelas=${encodeURIComponent(profile.id_kelas || "")}`
@@ -453,10 +462,10 @@ export default function App() {
             )}`;
 
       const [resNilai, resSiswa] = await Promise.all([
-        fetch(
+        safeFetch(
           `${SCRIPT_URL}?action=get_nilai&id_kelas=${encodeURIComponent(target)}`
         ),
-        fetch(siswaUrl),
+        safeFetch(siswaUrl),
       ]);
       const [dNilai, dSiswa] = await Promise.all([
         resNilai.json(),
@@ -476,17 +485,17 @@ export default function App() {
     setLoadingData(true);
     try {
       const [resSiswa, resKlp, resNilaiKlp] = await Promise.all([
-        fetch(
+        safeFetch(
           `${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(
             selectedKelas
           )}`
         ),
-        fetch(
+        safeFetch(
           `${SCRIPT_URL}?action=get_kelompok&id_kelas=${encodeURIComponent(
             selectedKelas
           )}`
         ),
-        fetch(
+        safeFetch(
           `${SCRIPT_URL}?action=get_nilai_kelompok&id_kelas=${encodeURIComponent(
             selectedKelas
           )}`
@@ -575,9 +584,7 @@ export default function App() {
       try {
         await html5QrRef.current.stop();
         html5QrRef.current.clear();
-      } catch {
-        // ignore
-      }
+      } catch {}
       html5QrRef.current = null;
     }
     setScanning(false);
@@ -600,17 +607,17 @@ export default function App() {
 
       const today = new Date().toISOString().split("T")[0];
       const [resSesi, resSiswa, resAbsen] = await Promise.all([
-        fetch(
+        safeFetch(
           `${SCRIPT_URL}?action=get_sesi&id_kelas=${encodeURIComponent(
             parsed.id_kelas
           )}`
         ),
-        fetch(
+        safeFetch(
           `${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(
             parsed.id_kelas
           )}`
         ),
-        fetch(
+        safeFetch(
           `${SCRIPT_URL}?action=get_absensi&id_kelas=${encodeURIComponent(
             parsed.id_kelas
           )}&tanggal=${encodeURIComponent(today)}`
@@ -709,7 +716,20 @@ export default function App() {
 
   async function handleSubmitAbsen(e) {
     e.preventDefault();
-    if (!selectedSiswaId || !fotoBase64) return;
+    if (!selectedSiswaId || !fotoBase64 || submitting) return;
+
+    if (
+      !fotoBase64.startsWith("data:image/jpeg;base64,") ||
+      fotoBase64.length > 700000
+    ) {
+      Swal.fire({
+        icon: "error",
+        title: "Foto Terlalu Besar",
+        text: "Silakan foto ulang dengan jarak normal.",
+      });
+      return;
+    }
+
     const now = new Date();
     const tanggal = now.toISOString().split("T")[0];
     const jam = now.toTimeString().slice(0, 5);
@@ -719,7 +739,7 @@ export default function App() {
 
     setSubmitting(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await safeFetch(SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
@@ -740,7 +760,6 @@ export default function App() {
           title: "Gagal Absen",
           text: result.message,
         });
-        setSubmitting(false);
         return;
       }
 
@@ -761,8 +780,12 @@ export default function App() {
       );
       setSuccessInfo({ ...profile, tanggal, jam });
       setStep("success");
-    } catch {
-      Swal.fire({ icon: "error", title: "Koneksi bermasalah" });
+    } catch (err) {
+      Swal.fire({
+        icon: "error",
+        title: err?.name === "AbortError" ? "Waktu Habis" : "Koneksi bermasalah",
+        text: "Coba kirim ulang beberapa saat lagi.",
+      });
     } finally {
       setSubmitting(false);
     }
@@ -1691,7 +1714,9 @@ export default function App() {
                           type="text"
                           placeholder="Cari nama kamu atau kelompok..."
                           value={searchKelompok}
-                          onChange={(e) => setSearchKelompok(e.target.value)}
+                          onChange={(e) =>
+                            setSearchKelompok(sanitizeSearch(e.target.value))
+                          }
                           className="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                       </div>
