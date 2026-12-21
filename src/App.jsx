@@ -88,17 +88,20 @@ function PodiumTop3({ items = [], type = "siswa", onSelect }) {
 
     const styles = {
       1: {
-        avatar: "bg-gradient-to-br from-amber-300 to-amber-500 text-amber-950 ring-4 ring-amber-200 w-14 h-14 text-sm",
+        avatar:
+          "bg-gradient-to-br from-amber-300 to-amber-500 text-amber-950 ring-4 ring-amber-200 w-14 h-14 text-sm",
         bar: "bg-gradient-to-t from-amber-500 to-amber-400 text-white h-20",
         badge: "bg-amber-100 text-amber-700",
       },
       2: {
-        avatar: "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-800 ring-4 ring-slate-100 w-12 h-12 text-xs",
+        avatar:
+          "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-800 ring-4 ring-slate-100 w-12 h-12 text-xs",
         bar: "bg-gradient-to-t from-slate-400 to-slate-300 text-white h-14",
         badge: "bg-slate-100 text-slate-700",
       },
       3: {
-        avatar: "bg-gradient-to-br from-orange-200 to-orange-400 text-orange-950 ring-4 ring-orange-100 w-12 h-12 text-xs",
+        avatar:
+          "bg-gradient-to-br from-orange-200 to-orange-400 text-orange-950 ring-4 ring-orange-100 w-12 h-12 text-xs",
         bar: "bg-gradient-to-t from-orange-400 to-orange-300 text-white h-11",
         badge: "bg-orange-100 text-orange-700",
       },
@@ -113,19 +116,30 @@ function PodiumTop3({ items = [], type = "siswa", onSelect }) {
         }`}
       >
         {isFirst && (
-          <Crown size={18} className="text-amber-500 fill-amber-400 mb-1 drop-shadow-sm" />
+          <Crown
+            size={18}
+            className="text-amber-500 fill-amber-400 mb-1 drop-shadow-sm"
+          />
         )}
-        <div className={`rounded-full font-extrabold flex items-center justify-center shadow-md ${styles.avatar}`}>
+        <div
+          className={`rounded-full font-extrabold flex items-center justify-center shadow-md ${styles.avatar}`}
+        >
           {getInitials(label)}
         </div>
         <p className="text-[11px] font-bold text-slate-800 mt-1.5 truncate max-w-full px-1">
           {label}
         </p>
-        <p className="text-[9px] text-slate-400 truncate max-w-full px-1 mb-1">{sub}</p>
-        <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold mb-1.5 ${styles.badge}`}>
+        <p className="text-[9px] text-slate-400 truncate max-w-full px-1 mb-1">
+          {sub}
+        </p>
+        <span
+          className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold mb-1.5 ${styles.badge}`}
+        >
           {item.total_nilai} pts
         </span>
-        <div className={`w-full rounded-t-2xl flex items-start justify-center pt-2 font-black text-base shadow-inner ${styles.bar}`}>
+        <div
+          className={`w-full rounded-t-2xl flex items-start justify-center pt-2 font-black text-base shadow-inner ${styles.bar}`}
+        >
           #{rank}
         </div>
       </button>
@@ -285,13 +299,20 @@ export default function App() {
       const siswaUrl =
         rankScope === "semua"
           ? `${SCRIPT_URL}?action=get_siswa`
-          : `${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(selectedKelas)}`;
+          : `${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(
+              selectedKelas
+            )}`;
 
       const [resNilai, resSiswa] = await Promise.all([
-        fetch(`${SCRIPT_URL}?action=get_nilai&id_kelas=${encodeURIComponent(target)}`),
+        fetch(
+          `${SCRIPT_URL}?action=get_nilai&id_kelas=${encodeURIComponent(target)}`
+        ),
         fetch(siswaUrl),
       ]);
-      const [dNilai, dSiswa] = await Promise.all([resNilai.json(), resSiswa.json()]);
+      const [dNilai, dSiswa] = await Promise.all([
+        resNilai.json(),
+        resSiswa.json(),
+      ]);
       setNilaiList(Array.isArray(dNilai) ? dNilai : []);
       setAllSiswa(Array.isArray(dSiswa) ? dSiswa : []);
     } catch {
@@ -306,9 +327,21 @@ export default function App() {
     setLoadingData(true);
     try {
       const [resSiswa, resKlp, resNilaiKlp] = await Promise.all([
-        fetch(`${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(selectedKelas)}`),
-        fetch(`${SCRIPT_URL}?action=get_kelompok&id_kelas=${encodeURIComponent(selectedKelas)}`),
-        fetch(`${SCRIPT_URL}?action=get_nilai_kelompok&id_kelas=${encodeURIComponent(selectedKelas)}`),
+        fetch(
+          `${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(
+            selectedKelas
+          )}`
+        ),
+        fetch(
+          `${SCRIPT_URL}?action=get_kelompok&id_kelas=${encodeURIComponent(
+            selectedKelas
+          )}`
+        ),
+        fetch(
+          `${SCRIPT_URL}?action=get_nilai_kelompok&id_kelas=${encodeURIComponent(
+            selectedKelas
+          )}`
+        ),
       ]);
       const [dSiswa, dKlp, dNilaiKlp] = await Promise.all([
         resSiswa.json(),
@@ -380,7 +413,9 @@ export default function App() {
       } catch (err) {
         setScanning(false);
         setScanError(
-          `Kamera gagal dibuka: ${err?.message || err || "Pastikan izin kamera aktif."}`
+          `Kamera gagal dibuka: ${
+            err?.message || err || "Pastikan izin kamera aktif."
+          }`
         );
       }
     }, 200);
@@ -406,14 +441,26 @@ export default function App() {
         throw new Error("QR Code tidak valid.");
       }
       if (parsed.exp && Date.now() > Number(parsed.exp)) {
-        Swal.fire({ icon: "error", title: "QR Kedaluwarsa", text: "Scan QR terbaru di layar guru." });
+        Swal.fire({
+          icon: "error",
+          title: "QR Kedaluwarsa",
+          text: "Scan QR terbaru di layar guru.",
+        });
         return;
       }
 
       const today = new Date().toISOString().split("T")[0];
       const [resSesi, resSiswa, resAbsen] = await Promise.all([
-        fetch(`${SCRIPT_URL}?action=get_sesi&id_kelas=${encodeURIComponent(parsed.id_kelas)}`),
-        fetch(`${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(parsed.id_kelas)}`),
+        fetch(
+          `${SCRIPT_URL}?action=get_sesi&id_kelas=${encodeURIComponent(
+            parsed.id_kelas
+          )}`
+        ),
+        fetch(
+          `${SCRIPT_URL}?action=get_siswa&id_kelas=${encodeURIComponent(
+            parsed.id_kelas
+          )}`
+        ),
         fetch(
           `${SCRIPT_URL}?action=get_absensi&id_kelas=${encodeURIComponent(
             parsed.id_kelas
@@ -427,7 +474,11 @@ export default function App() {
       ]);
 
       if (!sesiData || String(sesiData.status || "").toUpperCase() !== "AKTIF") {
-        Swal.fire({ icon: "error", title: "Kelas Berakhir", text: "Sesi absensi sudah ditutup." });
+        Swal.fire({
+          icon: "error",
+          title: "Kelas Berakhir",
+          text: "Sesi absensi sudah ditutup.",
+        });
         return;
       }
 
@@ -465,7 +516,11 @@ export default function App() {
   async function startCamera() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+        video: {
+          facingMode: "user",
+          width: { ideal: 640 },
+          height: { ideal: 480 },
+        },
         audio: false,
       });
       streamRef.current = stream;
@@ -491,7 +546,8 @@ export default function App() {
     const canvas = canvasRef.current;
     if (!video || !canvas) return;
     const width = 480;
-    const height = Math.round((video.videoHeight / video.videoWidth) * width) || 360;
+    const height =
+      Math.round((video.videoHeight / video.videoWidth) * width) || 360;
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext("2d");
@@ -508,7 +564,9 @@ export default function App() {
     const now = new Date();
     const tanggal = now.toISOString().split("T")[0];
     const jam = now.toTimeString().slice(0, 5);
-    const siswaObj = daftarSiswaAbsen.find((s) => String(s.id_siswa) === String(selectedSiswaId));
+    const siswaObj = daftarSiswaAbsen.find(
+      (s) => String(s.id_siswa) === String(selectedSiswaId)
+    );
 
     setSubmitting(true);
     try {
@@ -528,7 +586,11 @@ export default function App() {
       });
       const result = await res.json();
       if (result.status !== "success") {
-        Swal.fire({ icon: "error", title: "Gagal Absen", text: result.message });
+        Swal.fire({
+          icon: "error",
+          title: "Gagal Absen",
+          text: result.message,
+        });
         setSubmitting(false);
         return;
       }
@@ -542,7 +604,10 @@ export default function App() {
       };
       localStorage.setItem("siswa_last_profile", JSON.stringify(profile));
       setLastSiswa(profile);
-      localStorage.setItem(`absen_lock_${qrData.session_id}_${activeUnlockKey}`, "done");
+      localStorage.setItem(
+        `absen_lock_${qrData.session_id}_${activeUnlockKey}`,
+        "done"
+      );
       setSuccessInfo({ ...profile, tanggal, jam });
       setStep("success");
     } catch {
@@ -560,12 +625,19 @@ export default function App() {
     setSelectedTugasMenuSiswa(null);
     setActiveKelompokModal(null);
     setMenu(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const siswaById = Object.fromEntries(siswaKelas.map((s) => [String(s.id_siswa), s]));
+  const siswaById = Object.fromEntries(
+    siswaKelas.map((s) => [String(s.id_siswa), s])
+  );
 
   const daftarTugasKelompok = Array.from(
-    new Set(kelompokList.map((k) => parseTugasAndKelompok(k.nama_kelompok).tugas).filter(Boolean))
+    new Set(
+      kelompokList
+        .map((k) => parseTugasAndKelompok(k.nama_kelompok).tugas)
+        .filter(Boolean)
+    )
   );
 
   const daftarTugasMenuSiswa = Array.from(
@@ -582,9 +654,13 @@ export default function App() {
   );
 
   function getKelompokDetailById(idKelompok) {
-    const klp = kelompokList.find((k) => String(k.id_kelompok) === String(idKelompok));
+    const klp = kelompokList.find(
+      (k) => String(k.id_kelompok) === String(idKelompok)
+    );
     const info = parseTugasAndKelompok(klp?.nama_kelompok || "");
-    const riwayat = nilaiKelompokList.filter((n) => String(n.id_kelompok) === String(idKelompok));
+    const riwayat = nilaiKelompokList.filter(
+      (n) => String(n.id_kelompok) === String(idKelompok)
+    );
     const totalNilai = riwayat.reduce((sum, r) => sum + safeNum(r.nilai), 0);
     const anggota = (klp?.anggota_ids || []).map((id) => ({
       id,
@@ -603,7 +679,11 @@ export default function App() {
 
   const kelompokDalamTugasSiswa = selectedTugasMenuSiswa
     ? kelompokList
-        .filter((k) => parseTugasAndKelompok(k.nama_kelompok).tugas === selectedTugasMenuSiswa)
+        .filter(
+          (k) =>
+            parseTugasAndKelompok(k.nama_kelompok).tugas ===
+            selectedTugasMenuSiswa
+        )
         .filter((k) => {
           if (!searchKelompok.trim()) return true;
           const q = searchKelompok.toLowerCase();
@@ -618,7 +698,9 @@ export default function App() {
   const leaderboardKelompok = kelompokList
     .filter((k) => {
       if (selectedTugasKelompok === "ALL") return true;
-      return parseTugasAndKelompok(k.nama_kelompok).tugas === selectedTugasKelompok;
+      return (
+        parseTugasAndKelompok(k.nama_kelompok).tugas === selectedTugasKelompok
+      );
     })
     .map((k) => {
       const detail = getKelompokDetailById(k.id_kelompok);
@@ -631,9 +713,15 @@ export default function App() {
         jumlah_anggota: k.anggota_ids.length,
       };
     })
-    .sort((a, b) => b.total_nilai - a.total_nilai || a.nama_kelompok.localeCompare(b.nama_kelompok));
+    .sort(
+      (a, b) =>
+        b.total_nilai - a.total_nilai ||
+        a.nama_kelompok.localeCompare(b.nama_kelompok)
+    );
 
-  const kelasNameMap = Object.fromEntries(daftarKelas.map((k) => [String(k.id_kelas), k.nama_kelas]));
+  const kelasNameMap = Object.fromEntries(
+    daftarKelas.map((k) => [String(k.id_kelas), k.nama_kelas])
+  );
   const nilaiMap = nilaiList.reduce((acc, item) => {
     const key = `${item.id_kelas}-${item.id_siswa}`;
     if (!acc[key]) acc[key] = { total_nilai: 0, jumlah_tugas: 0 };
@@ -644,7 +732,10 @@ export default function App() {
 
   const leaderboard = allSiswa
     .map((s) => {
-      const stat = nilaiMap[`${s.id_kelas}-${s.id_siswa}`] || { total_nilai: 0, jumlah_tugas: 0 };
+      const stat = nilaiMap[`${s.id_kelas}-${s.id_siswa}`] || {
+        total_nilai: 0,
+        jumlah_tugas: 0,
+      };
       return {
         id_siswa: s.id_siswa,
         nama_siswa: s.nama_siswa,
@@ -654,14 +745,23 @@ export default function App() {
         jumlah_tugas: stat.jumlah_tugas,
       };
     })
-    .sort((a, b) => b.total_nilai - a.total_nilai || a.nama_siswa.localeCompare(b.nama_siswa));
+    .sort(
+      (a, b) =>
+        b.total_nilai - a.total_nilai || a.nama_siswa.localeCompare(b.nama_siswa)
+    );
 
   const menuMeta = {
     home: { title: "Portal Siswa", sub: "Absensi QR • Rank • Kelompok" },
     absen: { title: "Absensi QR", sub: "Scan QR guru & verifikasi selfie" },
     leaderboard: { title: "Leaderboard", sub: "Peringkat total nilai siswa" },
-    kelompok: { title: "Daftar Kelompok", sub: "Pembagian tim & anggota tugas" },
-    nilai_kelompok: { title: "Nilai Kelompok", sub: "Peringkat kelompok per tugas" },
+    kelompok: {
+      title: "Daftar Kelompok",
+      sub: "Pembagian tim & anggota tugas",
+    },
+    nilai_kelompok: {
+      title: "Nilai Kelompok",
+      sub: "Peringkat kelompok per tugas",
+    },
     riwayat: { title: "Riwayat Saya", sub: "Rekap kehadiran & nilai terbaru" },
   }[menu];
 
@@ -675,21 +775,22 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50/40 to-sky-50/60 text-slate-800 relative overflow-x-hidden flex flex-col items-center justify-start sm:justify-center sm:p-4 pb-24 sm:pb-4 select-none transition ${
+      className={`min-h-[100dvh] bg-gradient-to-br from-slate-100 via-indigo-50/40 to-sky-50/60 text-slate-800 relative overflow-x-hidden flex flex-col items-center justify-start sm:justify-center sm:p-4 select-none transition ${
         isBlurred ? "blur-md brightness-75" : ""
       }`}
     >
       {/* Watermark tipis anti-screenshot */}
       <div className="fixed inset-0 pointer-events-none opacity-[0.035] flex items-center justify-center rotate-[-24deg] z-0">
         <span className="text-4xl font-black tracking-widest uppercase text-slate-900">
-          {lastSiswa?.nama_siswa || "PORTAL ABSENSI"} • {lastSiswa?.nama_kelas || "DO NOT SCREENSHOT"}
+          {lastSiswa?.nama_siswa || "PORTAL ABSENSI"} •{" "}
+          {lastSiswa?.nama_kelas || "DO NOT SCREENSHOT"}
         </span>
       </div>
 
       {/* Main App Card */}
-      <div className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl sm:rounded-[32px] sm:shadow-[0_24px_70px_rgba(15,23,42,0.10)] sm:border border-white min-h-screen sm:min-h-[680px] flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="px-5 pt-6 pb-5 bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 text-white relative overflow-hidden">
+      <div className="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl sm:rounded-[32px] sm:shadow-[0_24px_70px_rgba(15,23,42,0.10)] sm:border border-white min-h-[100dvh] sm:min-h-[680px] flex flex-col">
+        {/* Header Sticky */}
+        <div className="sticky top-0 z-20 px-5 pt-5 pb-4 bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 text-white overflow-hidden sm:rounded-t-[32px] shadow-md">
           <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none" />
           <div className="absolute -left-10 -bottom-10 w-28 h-28 rounded-full bg-blue-400/20 blur-xl pointer-events-none" />
           <div className="relative flex items-center justify-between">
@@ -698,8 +799,12 @@ export default function App() {
                 <Sparkles size={20} />
               </div>
               <div>
-                <h1 className="text-lg font-extrabold tracking-tight leading-tight">{menuMeta.title}</h1>
-                <p className="text-[11px] text-indigo-100 mt-0.5">{menuMeta.sub}</p>
+                <h1 className="text-lg font-extrabold tracking-tight leading-tight">
+                  {menuMeta.title}
+                </h1>
+                <p className="text-[11px] text-indigo-100 mt-0.5">
+                  {menuMeta.sub}
+                </p>
               </div>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-200/40 text-emerald-50 text-[10px] font-bold flex items-center gap-1">
@@ -709,14 +814,14 @@ export default function App() {
           </div>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="p-5 flex-1 overflow-y-auto pb-24">
+        {/* Content Area */}
+        <div className="p-5 flex-1 pb-28">
           {/* HOME */}
           {menu === "home" && (
             <div className="space-y-4">
               {lastSiswa ? (
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white shadow-lg">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center font-extrabold text-sm shrink-0">
                         {getInitials(lastSiswa.nama_siswa)}
@@ -725,15 +830,21 @@ export default function App() {
                         <p className="text-[10px] uppercase tracking-wider text-indigo-200 font-bold">
                           Halo kembali 👋
                         </p>
-                        <h2 className="font-bold text-sm truncate">{lastSiswa.nama_siswa}</h2>
-                        <p className="text-[11px] text-indigo-200">{lastSiswa.nama_kelas}</p>
+                        <h2 className="font-bold text-sm truncate">
+                          {lastSiswa.nama_siswa}
+                        </h2>
+                        <p className="text-[11px] text-indigo-200">
+                          {lastSiswa.nama_kelas}
+                        </p>
                       </div>
                     </div>
                     <button
                       onClick={() => navigateTo("riwayat")}
                       className="text-right shrink-0 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl border border-white/15 transition"
                     >
-                      <span className="text-[9px] uppercase text-indigo-200 font-bold block">Total Poin</span>
+                      <span className="text-[9px] uppercase text-indigo-200 font-bold block">
+                        Total Poin
+                      </span>
                       <span className="text-lg font-black text-amber-300 leading-none">
                         {riwayatData?.total_nilai ?? 0}
                       </span>
@@ -743,7 +854,9 @@ export default function App() {
               ) : (
                 <div className="px-4 py-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-100 flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-bold text-slate-800">Selamat datang! 👋</p>
+                    <p className="text-xs font-bold text-slate-800">
+                      Selamat datang! 👋
+                    </p>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       Scan QR untuk mencatat kehadiran hari ini
                     </p>
@@ -760,11 +873,18 @@ export default function App() {
                     <QrCode size={25} className="text-white" />
                   </div>
                   <div>
-                    <h2 className="font-bold text-base text-white">Lakukan Absen</h2>
-                    <p className="text-xs text-indigo-100">Scan QR guru & verifikasi selfie</p>
+                    <h2 className="font-bold text-base text-white">
+                      Lakukan Absen
+                    </h2>
+                    <p className="text-xs text-indigo-100">
+                      Scan QR guru & verifikasi selfie
+                    </p>
                   </div>
                 </div>
-                <ChevronRight size={20} className="text-white/80 group-hover:translate-x-0.5 transition" />
+                <ChevronRight
+                  size={20}
+                  className="text-white/80 group-hover:translate-x-0.5 transition"
+                />
               </button>
 
               <div className="grid grid-cols-2 gap-3">
@@ -776,8 +896,12 @@ export default function App() {
                     <Users size={20} />
                   </div>
                   <div>
-                    <h2 className="font-bold text-sm text-slate-800">Daftar Tim</h2>
-                    <p className="text-[11px] text-slate-500">Pilih tugas & anggota</p>
+                    <h2 className="font-bold text-sm text-slate-800">
+                      Daftar Tim
+                    </h2>
+                    <p className="text-[11px] text-slate-500">
+                      Pilih tugas & anggota
+                    </p>
                   </div>
                 </button>
 
@@ -789,8 +913,12 @@ export default function App() {
                     <Award size={20} />
                   </div>
                   <div>
-                    <h2 className="font-bold text-sm text-slate-800">Nilai Tim</h2>
-                    <p className="text-[11px] text-slate-500">Podium per tugas</p>
+                    <h2 className="font-bold text-sm text-slate-800">
+                      Nilai Tim
+                    </h2>
+                    <p className="text-[11px] text-slate-500">
+                      Podium per tugas
+                    </p>
                   </div>
                 </button>
 
@@ -803,8 +931,12 @@ export default function App() {
                       <Trophy size={20} />
                     </div>
                     <div className="text-left">
-                      <h2 className="font-bold text-sm text-slate-800">Leaderboard Individu</h2>
-                      <p className="text-[11px] text-slate-500">Total nilai tugas + nilai kelompok</p>
+                      <h2 className="font-bold text-sm text-slate-800">
+                        Leaderboard Individu
+                      </h2>
+                      <p className="text-[11px] text-slate-500">
+                        Total nilai tugas + nilai kelompok
+                      </p>
                     </div>
                   </div>
                   <ChevronRight size={18} className="text-slate-400" />
@@ -814,7 +946,9 @@ export default function App() {
           )}
 
           {/* KELAS DROPDOWN */}
-          {(menu === "leaderboard" || menu === "kelompok" || menu === "nilai_kelompok") && (
+          {(menu === "leaderboard" ||
+            menu === "kelompok" ||
+            menu === "nilai_kelompok") && (
             <div className="mb-4">
               <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
                 Kelas Aktif
@@ -841,9 +975,12 @@ export default function App() {
                   <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
                     <History size={28} />
                   </div>
-                  <h3 className="font-bold text-sm text-slate-800">Belum Ada Riwayat</h3>
+                  <h3 className="font-bold text-sm text-slate-800">
+                    Belum Ada Riwayat
+                  </h3>
                   <p className="text-xs text-slate-500">
-                    Lakukan absensi minimal 1 kali di HP ini agar riwayat kehadiran & nilai kamu otomatis tersimpan.
+                    Lakukan absensi minimal 1 kali di HP ini agar riwayat
+                    kehadiran & nilai kamu otomatis tersimpan.
                   </p>
                   <button
                     onClick={() => navigateTo("absen")}
@@ -856,13 +993,17 @@ export default function App() {
                 <>
                   <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
                     <div>
-                      <h2 className="font-bold text-slate-800 text-sm">{lastSiswa.nama_siswa}</h2>
+                      <h2 className="font-bold text-slate-800 text-sm">
+                        {lastSiswa.nama_siswa}
+                      </h2>
                       <p className="text-[11px] text-slate-500">
                         {lastSiswa.nama_kelas} • NIS: {lastSiswa.nis}
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] uppercase text-indigo-600 font-bold block">Total Poin</span>
+                      <span className="text-[10px] uppercase text-indigo-600 font-bold block">
+                        Total Poin
+                      </span>
                       <span className="text-2xl font-black text-indigo-700">
                         {riwayatData?.total_nilai ?? 0}
                       </span>
@@ -875,18 +1016,39 @@ export default function App() {
                     <>
                       <div className="grid grid-cols-4 gap-2 text-center">
                         {[
-                          { label: "Hadir", val: riwayatData.summary?.HADIR || 0, cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                          { label: "Izin", val: riwayatData.summary?.IZIN || 0, cls: "bg-sky-50 text-sky-700 border-sky-200" },
-                          { label: "Sakit", val: riwayatData.summary?.SAKIT || 0, cls: "bg-amber-50 text-amber-700 border-amber-200" },
+                          {
+                            label: "Hadir",
+                            val: riwayatData.summary?.HADIR || 0,
+                            cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                          },
+                          {
+                            label: "Izin",
+                            val: riwayatData.summary?.IZIN || 0,
+                            cls: "bg-sky-50 text-sky-700 border-sky-200",
+                          },
+                          {
+                            label: "Sakit",
+                            val: riwayatData.summary?.SAKIT || 0,
+                            cls: "bg-amber-50 text-amber-700 border-amber-200",
+                          },
                           {
                             label: "Alfa",
-                            val: (riwayatData.summary?.["TIDAK HADIR"] || 0) + (riwayatData.summary?.ALFA || 0),
+                            val:
+                              (riwayatData.summary?.["TIDAK HADIR"] || 0) +
+                              (riwayatData.summary?.ALFA || 0),
                             cls: "bg-rose-50 text-rose-700 border-rose-200",
                           },
                         ].map((b) => (
-                          <div key={b.label} className={`p-2.5 rounded-xl border ${b.cls}`}>
-                            <span className="text-lg font-black block leading-none">{b.val}</span>
-                            <span className="text-[10px] font-bold mt-1 block">{b.label}</span>
+                          <div
+                            key={b.label}
+                            className={`p-2.5 rounded-xl border ${b.cls}`}
+                          >
+                            <span className="text-lg font-black block leading-none">
+                              {b.val}
+                            </span>
+                            <span className="text-[10px] font-bold mt-1 block">
+                              {b.label}
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -895,7 +1057,7 @@ export default function App() {
                         <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
                           Riwayat Nilai Terbaru
                         </h3>
-                        <div className="space-y-2 max-h-56 overflow-y-auto">
+                        <div className="space-y-2">
                           {(riwayatData.nilai || []).length > 0 ? (
                             riwayatData.nilai.map((n, i) => (
                               <div
@@ -903,8 +1065,12 @@ export default function App() {
                                 className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs"
                               >
                                 <div className="min-w-0 pr-2">
-                                  <p className="font-semibold text-slate-800 truncate">{n.keterangan || "Tugas"}</p>
-                                  <p className="text-[10px] text-slate-400">{n.tanggal}</p>
+                                  <p className="font-semibold text-slate-800 truncate">
+                                    {n.keterangan || "Tugas"}
+                                  </p>
+                                  <p className="text-[10px] text-slate-400">
+                                    {n.tanggal}
+                                  </p>
                                 </div>
                                 <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 font-bold shrink-0">
                                   +{safeNum(n.nilai)}
@@ -920,7 +1086,9 @@ export default function App() {
                       </div>
                     </>
                   ) : (
-                    <p className="text-xs text-slate-400 text-center py-6">Riwayat belum tersedia.</p>
+                    <p className="text-xs text-slate-400 text-center py-6">
+                      Riwayat belum tersedia.
+                    </p>
                   )}
                 </>
               )}
@@ -934,10 +1102,12 @@ export default function App() {
                 <div className="space-y-4">
                   <div className="relative rounded-3xl overflow-hidden bg-slate-900/5 border-2 border-dashed border-indigo-200 min-h-[270px] flex flex-col items-center justify-center p-4">
                     {scanning ? (
-                      <div id="qr-reader" className="w-full rounded-2xl overflow-hidden" />
+                      <div
+                        id="qr-reader"
+                        className="w-full rounded-2xl overflow-hidden"
+                      />
                     ) : (
                       <div className="relative w-48 h-48 flex flex-col items-center justify-center">
-                        {/* Corner Viewfinder */}
                         <span className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-indigo-600 rounded-tl-xl" />
                         <span className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-indigo-600 rounded-tr-xl" />
                         <span className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-indigo-600 rounded-bl-xl" />
@@ -972,7 +1142,8 @@ export default function App() {
                     </button>
                   )}
                   <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-                    <ShieldCheck size={14} /> 1 perangkat hanya dapat absen 1x per sesi
+                    <ShieldCheck size={14} /> 1 perangkat hanya dapat absen 1x
+                    per sesi
                   </div>
                 </div>
               )}
@@ -996,7 +1167,8 @@ export default function App() {
                   </div>
                   <div>
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-1.5">
-                      <UserCheck size={14} className="text-indigo-600" /> Pilih Nama Kamu
+                      <UserCheck size={14} className="text-indigo-600" /> Pilih
+                      Nama Kamu
                     </label>
                     <select
                       value={selectedSiswaId}
@@ -1014,15 +1186,28 @@ export default function App() {
                   </div>
                   <div>
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-1.5">
-                      <Camera size={14} className="text-indigo-600" /> Foto Selfie Verifikasi
+                      <Camera size={14} className="text-indigo-600" /> Foto
+                      Selfie Verifikasi
                     </label>
                     <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
                       {fotoBase64 ? (
-                        <img src={fotoBase64} alt="Selfie" className="w-full object-cover" />
+                        <img
+                          src={fotoBase64}
+                          alt="Selfie"
+                          className="w-full object-cover"
+                        />
                       ) : cameraActive ? (
-                        <video ref={videoRef} autoPlay playsInline muted className="w-full object-cover scale-x-[-1]" />
+                        <video
+                          ref={videoRef}
+                          autoPlay
+                          playsInline
+                          muted
+                          className="w-full object-cover scale-x-[-1]"
+                        />
                       ) : (
-                        <div className="py-12 text-center text-xs text-slate-400">Kamera depan belum aktif</div>
+                        <div className="py-12 text-center text-xs text-slate-400">
+                          Kamera depan belum aktif
+                        </div>
                       )}
                     </div>
                     <canvas ref={canvasRef} className="hidden" />
@@ -1064,28 +1249,39 @@ export default function App() {
                     disabled={submitting || !selectedSiswaId || !fotoBase64}
                     className="w-full py-3.5 rounded-2xl bg-indigo-600 disabled:opacity-40 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20"
                   >
-                    <Send size={16} /> {submitting ? "Mengunggah foto & absen..." : "Kirim Absensi Sekarang"}
+                    <Send size={16} />{" "}
+                    {submitting
+                      ? "Mengunggah foto & absen..."
+                      : "Kirim Absensi Sekarang"}
                   </button>
                 </form>
               )}
 
               {step === "success" && (
                 <div className="text-center py-6 space-y-4">
-                  <div className="inline-flex items-center justify-center w-18 h-18 w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50">
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50">
                     <CheckCircle2 size={42} />
                   </div>
                   <div>
-                    <h2 className="text-xl font-extrabold text-slate-800">Absensi Berhasil!</h2>
-                    <p className="text-xs text-slate-500 mt-1">Kehadiran & bukti selfie sudah terkirim.</p>
+                    <h2 className="text-xl font-extrabold text-slate-800">
+                      Absensi Berhasil!
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Kehadiran & bukti selfie sudah terkirim.
+                    </p>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-2.5">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Nama</span>
-                      <span className="font-bold text-slate-800">{successInfo?.nama_siswa}</span>
+                      <span className="font-bold text-slate-800">
+                        {successInfo?.nama_siswa}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Kelas</span>
-                      <span className="font-semibold text-indigo-600">{successInfo?.nama_kelas}</span>
+                      <span className="font-semibold text-indigo-600">
+                        {successInfo?.nama_kelas}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Waktu</span>
@@ -1118,7 +1314,9 @@ export default function App() {
                 <button
                   onClick={() => setRankScope("kelas")}
                   className={`flex-1 py-2 rounded-lg transition ${
-                    rankScope === "kelas" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-500"
+                    rankScope === "kelas"
+                      ? "bg-white text-indigo-600 shadow-sm"
+                      : "text-slate-500"
                   }`}
                 >
                   Per Kelas
@@ -1126,7 +1324,9 @@ export default function App() {
                 <button
                   onClick={() => setRankScope("semua")}
                   className={`flex-1 py-2 rounded-lg transition ${
-                    rankScope === "semua" ? "bg-white text-indigo-600 shadow-sm" : "text-slate-500"
+                    rankScope === "semua"
+                      ? "bg-white text-indigo-600 shadow-sm"
+                      : "text-slate-500"
                   }`}
                 >
                   Semua Kelas
@@ -1141,7 +1341,7 @@ export default function App() {
               ) : (
                 <>
                   <PodiumTop3 items={leaderboard.slice(0, 3)} type="siswa" />
-                  <div className="space-y-2 max-h-[280px] overflow-y-auto">
+                  <div className="space-y-2">
                     {leaderboard.slice(3).map((row, idx) => (
                       <div
                         key={`${row.id_kelas}-${row.id_siswa}`}
@@ -1152,9 +1352,13 @@ export default function App() {
                             #{idx + 4}
                           </span>
                           <div className="min-w-0">
-                            <p className="font-bold text-slate-800 text-sm truncate">{row.nama_siswa}</p>
+                            <p className="font-bold text-slate-800 text-sm truncate">
+                              {row.nama_siswa}
+                            </p>
                             <p className="text-[11px] text-slate-500">
-                              {rankScope === "semua" ? `${row.nama_kelas} • ` : ""}
+                              {rankScope === "semua"
+                                ? `${row.nama_kelas} • `
+                                : ""}
                               {row.jumlah_tugas} penilaian
                             </p>
                           </div>
@@ -1181,7 +1385,7 @@ export default function App() {
                     Belum ada kelompok tugas di kelas ini.
                   </p>
                 ) : (
-                  <div className="space-y-2.5 max-h-[380px] overflow-y-auto">
+                  <div className="space-y-2.5">
                     {daftarTugasMenuSiswa.map((t) => (
                       <button
                         key={t.nama_tugas}
@@ -1194,8 +1398,12 @@ export default function App() {
                             <FolderOpen size={18} />
                           </div>
                           <div className="min-w-0">
-                            <h3 className="font-bold text-sm text-slate-800 truncate">{t.nama_tugas}</h3>
-                            <p className="text-[11px] text-slate-500">{t.jumlah_kelompok} kelompok</p>
+                            <h3 className="font-bold text-sm text-slate-800 truncate">
+                              {t.nama_tugas}
+                            </h3>
+                            <p className="text-[11px] text-slate-500">
+                              {t.jumlah_kelompok} kelompok
+                            </p>
                           </div>
                         </div>
                         <ChevronRight size={18} className="text-slate-400" />
@@ -1216,10 +1424,15 @@ export default function App() {
                     >
                       <ArrowLeft size={14} /> Daftar Tugas
                     </button>
-                    <span className="text-xs font-bold text-emerald-700 truncate">{selectedTugasMenuSiswa}</span>
+                    <span className="text-xs font-bold text-emerald-700 truncate">
+                      {selectedTugasMenuSiswa}
+                    </span>
                   </div>
                   <div className="relative">
-                    <Search size={14} className="absolute left-3 top-3 text-slate-400" />
+                    <Search
+                      size={14}
+                      className="absolute left-3 top-3 text-slate-400"
+                    />
                     <input
                       type="text"
                       placeholder="Cari nama kamu atau kelompok..."
@@ -1228,7 +1441,7 @@ export default function App() {
                       className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
-                  <div className="space-y-2.5 max-h-[320px] overflow-y-auto">
+                  <div className="space-y-2.5">
                     {kelompokDalamTugasSiswa.map((k) => {
                       const detail = getKelompokDetailById(k.id_kelompok);
                       return (
@@ -1239,7 +1452,9 @@ export default function App() {
                           className="w-full text-left p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3 active:scale-[0.98] transition"
                         >
                           <div className="space-y-1 min-w-0">
-                            <h3 className="font-bold text-sm text-slate-800">{detail.nama_kelompok}</h3>
+                            <h3 className="font-bold text-sm text-slate-800">
+                              {detail.nama_kelompok}
+                            </h3>
                             <p className="text-[11px] text-slate-500 line-clamp-1">
                               {detail.anggota.map((a) => a.nama).join(", ")}
                             </p>
@@ -1287,23 +1502,35 @@ export default function App() {
                   <PodiumTop3
                     items={leaderboardKelompok.slice(0, 3)}
                     type="kelompok"
-                    onSelect={(item) => setActiveKelompokModal(getKelompokDetailById(item.id_kelompok))}
+                    onSelect={(item) =>
+                      setActiveKelompokModal(
+                        getKelompokDetailById(item.id_kelompok)
+                      )
+                    }
                   />
-                  <div className="space-y-2 max-h-[260px] overflow-y-auto">
+                  <div className="space-y-2">
                     {leaderboardKelompok.slice(3).map((row, idx) => (
                       <button
                         key={row.id_kelompok}
                         type="button"
-                        onClick={() => setActiveKelompokModal(getKelompokDetailById(row.id_kelompok))}
+                        onClick={() =>
+                          setActiveKelompokModal(
+                            getKelompokDetailById(row.id_kelompok)
+                          )
+                        }
                         className="w-full text-left px-4 py-3.5 rounded-2xl border bg-white border-slate-200 flex items-center justify-between active:scale-[0.98] transition"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="font-black w-7 text-center text-slate-400">#{idx + 4}</span>
+                          <span className="font-black w-7 text-center text-slate-400">
+                            #{idx + 4}
+                          </span>
                           <div className="min-w-0">
                             <span className="text-[10px] font-bold uppercase text-indigo-600 block truncate">
                               {row.nama_tugas}
                             </span>
-                            <p className="font-bold text-slate-800 text-sm truncate">{row.nama_kelompok}</p>
+                            <p className="font-bold text-slate-800 text-sm truncate">
+                              {row.nama_kelompok}
+                            </p>
                           </div>
                         </div>
                         <span className="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-700 font-bold text-sm">
@@ -1319,11 +1546,12 @@ export default function App() {
         </div>
 
         {/* Bottom Navigation Bar */}
-        <nav className="fixed sm:sticky bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 pt-2 pb-3 flex items-center justify-around">
+        <nav className="fixed sm:sticky bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 pt-2 pb-3 flex items-center justify-around sm:rounded-b-[32px]">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active =
-              menu === item.key || (item.key === "kelompok" && menu === "nilai_kelompok");
+              menu === item.key ||
+              (item.key === "kelompok" && menu === "nilai_kelompok");
             if (item.primary) {
               return (
                 <button
@@ -1334,7 +1562,11 @@ export default function App() {
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-500/35 flex items-center justify-center border-4 border-white">
                     <Icon size={24} />
                   </div>
-                  <span className={`text-[10px] font-bold mt-1 ${active ? "text-indigo-600" : "text-slate-500"}`}>
+                  <span
+                    className={`text-[10px] font-bold mt-1 ${
+                      active ? "text-indigo-600" : "text-slate-500"
+                    }`}
+                  >
                     {item.label}
                   </span>
                 </button>
@@ -1345,7 +1577,9 @@ export default function App() {
                 key={item.key}
                 onClick={() => navigateTo(item.key)}
                 className={`flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition ${
-                  active ? "text-indigo-600" : "text-slate-400 hover:text-slate-600"
+                  active
+                    ? "text-indigo-600"
+                    : "text-slate-400 hover:text-slate-600"
                 }`}
               >
                 <Icon size={20} strokeWidth={active ? 2.5 : 2} />
@@ -1368,8 +1602,12 @@ export default function App() {
           >
             <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 text-white flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold">{activeKelompokModal.nama_kelompok}</h2>
-                <p className="text-xs text-indigo-100">{activeKelompokModal.nama_tugas}</p>
+                <h2 className="text-lg font-bold">
+                  {activeKelompokModal.nama_kelompok}
+                </h2>
+                <p className="text-xs text-indigo-100">
+                  {activeKelompokModal.nama_tugas}
+                </p>
               </div>
               <button
                 onClick={() => setActiveKelompokModal(null)}
@@ -1380,7 +1618,9 @@ export default function App() {
             </div>
             <div className="p-5 space-y-5 overflow-y-auto">
               <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
-                <span className="text-xs uppercase text-indigo-600 font-bold">Total Nilai</span>
+                <span className="text-xs uppercase text-indigo-600 font-bold">
+                  Total Nilai
+                </span>
                 <span className="text-3xl font-extrabold text-indigo-700">
                   {activeKelompokModal.total_nilai}
                 </span>
@@ -1395,8 +1635,12 @@ export default function App() {
                       {getInitials(a.nama)}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-800 truncate">{a.nama}</p>
-                      <p className="text-[10px] text-slate-500 font-mono">NIS: {a.nis}</p>
+                      <p className="text-sm font-bold text-slate-800 truncate">
+                        {a.nama}
+                      </p>
+                      <p className="text-[10px] text-slate-500 font-mono">
+                        NIS: {a.nis}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -1427,5 +1671,5 @@ export default function App() {
         </div>
       )}
     </div>
-  ); 
+  );
 }
