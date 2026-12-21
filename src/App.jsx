@@ -183,6 +183,12 @@ export default function App() {
     }
   });
   const [riwayatData, setRiwayatData] = useState(null);
+  const [myRank, setMyRank] = useState({
+    kelas: null,
+    totalKelas: 0,
+    all: null,
+    totalAll: 0,
+  });
 
   const [step, setStep] = useState("scan");
   const [qrData, setQrData] = useState(null);
@@ -202,7 +208,6 @@ export default function App() {
   const [submitting, setSubmitting] = useState(false);
   const [successInfo, setSuccessInfo] = useState(null);
 
-  // Proteksi dasar anti-screenshot, anti-copy & auto-blur
   useEffect(() => {
     const onBlur = () => setIsBlurred(true);
     const onFocus = () => setIsBlurred(false);
@@ -244,8 +249,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (lastSiswa?.id_siswa && !riwayatData) {
+    if (lastSiswa?.id_siswa || lastSiswa?.nama_siswa) {
       loadRiwayatSaya(lastSiswa);
+      loadMyRank(lastSiswa);
     }
   }, []);
 
@@ -258,9 +264,7 @@ export default function App() {
       if (list.length > 0 && !selectedKelas) {
         setSelectedKelas(String(list[0].id_kelas));
       }
-    } catch {
-      // ignore
-    }
+    } catch {}
   }
 
   useEffect(() => {
@@ -273,6 +277,81 @@ export default function App() {
       loadKelompokData();
     }
   }, [menu, selectedKelas, rankScope]);
+
+  async function loadMyRank(profile = lastSiswa) {
+    if (!profile) return;
+    try {
+      const [resNilai, resSiswa] = await Promise.all([
+        fetch(`${SCRIPT_URL}?action=get_nilai&id_kelas=ALL`),
+        fetch(`${SCRIPT_URL}?action=get_siswa`),
+      ]);
+      const [dNilai, dSiswa] = await Promise.all([
+        resNilai.json(),
+        resSiswa.json(),
+      ]);
+      const nList = Array.isArray(dNilai) ? dNilai : [];
+      const sList = Array.isArray(dSiswa) ? dSiswa : [];
+
+      const nMap = nList.reduce((acc, item) => {
+        const key = `${String(item.id_kelas || "").trim()}-${String(
+          item.id_siswa || ""
+        ).trim()}`;
+        acc[key] = (acc[key] || 0) + safeNum(item.nilai);
+        return acc;
+      }, {});
+
+      const rankedAll = sList
+        .map((s) => {
+          const sid = String(s.id_siswa || "").trim();
+          const kid = String(s.id_kelas || "").trim();
+          return {
+            id_siswa: sid,
+            id_kelas: kid,
+            nis: String(s.nis || "").trim(),
+            nama_siswa: String(s.nama_siswa || "").trim(),
+            total: nMap[`${kid}-${sid}`] || 0,
+          };
+        })
+        .sort(
+          (a, b) =>
+            b.total - a.total || a.nama_siswa.localeCompare(b.nama_siswa)
+        );
+
+      const pId = String(profile.id_siswa || "").trim();
+      const pKelas = String(profile.id_kelas || "").trim();
+      const pNis = String(profile.nis || "").trim();
+      const pNama = String(profile.nama_siswa || "").trim().toLowerCase();
+
+      let idxAll = rankedAll.findIndex(
+        (r) => r.id_siswa === pId && r.id_kelas === pKelas
+      );
+      if (idxAll === -1 && pNis && pNis !== "-") {
+        idxAll = rankedAll.findIndex((r) => r.nis === pNis);
+      }
+      if (idxAll === -1 && pNama) {
+        idxAll = rankedAll.findIndex(
+          (r) => r.nama_siswa.toLowerCase() === pNama
+        );
+      }
+
+      const targetKelas =
+        idxAll !== -1 ? rankedAll[idxAll].id_kelas : pKelas;
+      const rankedKelas = rankedAll.filter((r) => r.id_kelas === targetKelas);
+      const idxKelas =
+        idxAll !== -1
+          ? rankedKelas.findIndex(
+              (r) => r.id_siswa === rankedAll[idxAll].id_siswa
+            )
+          : -1;
+
+      setMyRank({
+        kelas: idxKelas !== -1 ? idxKelas + 1 : null,
+        totalKelas: rankedKelas.length,
+        all: idxAll !== -1 ? idxAll + 1 : null,
+        totalAll: rankedAll.length,
+      });
+    } catch {}
+  }
 
   async function loadRiwayatSaya(profile = lastSiswa) {
     if (!profile?.id_siswa) return;
@@ -426,9 +505,7 @@ export default function App() {
       try {
         await html5QrRef.current.stop();
         html5QrRef.current.clear();
-      } catch {
-        // ignore
-      }
+      } catch {}
       html5QrRef.current = null;
     }
     setScanning(false);
@@ -604,6 +681,8 @@ export default function App() {
       };
       localStorage.setItem("siswa_last_profile", JSON.stringify(profile));
       setLastSiswa(profile);
+      loadRiwayatSaya(profile);
+      loadMyRank(profile);
       localStorage.setItem(
         `absen_lock_${qrData.session_id}_${activeUnlockKey}`,
         "done"
@@ -621,7 +700,13 @@ export default function App() {
     stopScanner();
     stopCamera();
     if (target === "absen") setStep("scan");
-    if (target === "riwayat" && lastSiswa) loadRiwayatSaya(lastSiswa);
+    if (target === "riwayat" && lastSiswa) {
+      loadRiwayatSaya(lastSiswa);
+      loadMyRank(lastSiswa);
+    }
+    if (target === "home" && lastSiswa) {
+      loadMyRank(lastSiswa);
+    }
     setSelectedTugasMenuSiswa(null);
     setActiveKelompokModal(null);
     setMenu(target);
@@ -820,7 +905,7 @@ export default function App() {
           {menu === "home" && (
             <div className="space-y-4">
               {lastSiswa ? (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white shadow-lg">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white shadow-lg space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center font-extrabold text-sm shrink-0">
@@ -848,6 +933,54 @@ export default function App() {
                       <span className="text-lg font-black text-amber-300 leading-none">
                         {riwayatData?.total_nilai ?? 0}
                       </span>
+                    </button>
+                  </div>
+
+                  {/* Rank Top Kelas & All Class */}
+                  <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedKelas(String(lastSiswa.id_kelas));
+                        setRankScope("kelas");
+                        navigateTo("leaderboard");
+                      }}
+                      className="flex items-center justify-between bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl border border-white/10 transition text-left"
+                    >
+                      <div>
+                        <span className="text-[9px] uppercase text-indigo-200 font-bold block">
+                          Rank Kelas
+                        </span>
+                        <span className="text-sm font-black text-emerald-300 leading-tight">
+                          {myRank.kelas ? `#${myRank.kelas}` : "-"}
+                          <span className="text-[10px] font-semibold text-indigo-200/80 ml-1">
+                            / {myRank.totalKelas || "-"}
+                          </span>
+                        </span>
+                      </div>
+                      <Trophy size={15} className="text-emerald-300 shrink-0" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRankScope("semua");
+                        navigateTo("leaderboard");
+                      }}
+                      className="flex items-center justify-between bg-white/10 hover:bg-white/15 px-3 py-2 rounded-xl border border-white/10 transition text-left"
+                    >
+                      <div>
+                        <span className="text-[9px] uppercase text-indigo-200 font-bold block">
+                          All Class
+                        </span>
+                        <span className="text-sm font-black text-amber-300 leading-tight">
+                          {myRank.all ? `#${myRank.all}` : "-"}
+                          <span className="text-[10px] font-semibold text-indigo-200/80 ml-1">
+                            / {myRank.totalAll || "-"}
+                          </span>
+                        </span>
+                      </div>
+                      <Crown size={15} className="text-amber-300 shrink-0" />
                     </button>
                   </div>
                 </div>
@@ -991,22 +1124,47 @@ export default function App() {
                 </div>
               ) : (
                 <>
-                  <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
-                    <div>
-                      <h2 className="font-bold text-slate-800 text-sm">
-                        {lastSiswa.nama_siswa}
-                      </h2>
-                      <p className="text-[11px] text-slate-500">
-                        {lastSiswa.nama_kelas} • NIS: {lastSiswa.nis}
-                      </p>
+                  <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h2 className="font-bold text-slate-800 text-sm">
+                          {lastSiswa.nama_siswa}
+                        </h2>
+                        <p className="text-[11px] text-slate-500">
+                          {lastSiswa.nama_kelas} • NIS: {lastSiswa.nis}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[10px] uppercase text-indigo-600 font-bold block">
+                          Total Poin
+                        </span>
+                        <span className="text-2xl font-black text-indigo-700">
+                          {riwayatData?.total_nilai ?? 0}
+                        </span>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <span className="text-[10px] uppercase text-indigo-600 font-bold block">
-                        Total Poin
-                      </span>
-                      <span className="text-2xl font-black text-indigo-700">
-                        {riwayatData?.total_nilai ?? 0}
-                      </span>
+
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-indigo-200/70">
+                      <div className="bg-white px-3 py-2 rounded-xl border border-indigo-100 flex items-center justify-between">
+                        <span className="text-[10px] font-bold text-slate-500 uppercase">
+                          Rank Kelas
+                        </span>
+                        <span className="text-xs font-black text-emerald-600">
+                          {myRank.kelas
+                            ? `#${myRank.kelas} / ${myRank.totalKelas}`
+                            : "-"}
+                        </span>
+                      </div>
+                      <div className="bg-white px-3 py-2 rounded-xl border border-indigo-100 flex items-center justify-between">
+                        <span className="text-[10px] font-bold text-slate-500 uppercase">
+                          All Class
+                        </span>
+                        <span className="text-xs font-black text-amber-600">
+                          {myRank.all
+                            ? `#${myRank.all} / ${myRank.totalAll}`
+                            : "-"}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
@@ -1544,51 +1702,51 @@ export default function App() {
             </div>
           )}
         </div>
+      </div>
 
-        {/* Bottom Navigation Bar */}
-        <nav className="fixed sm:sticky bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 pt-2 pb-3 flex items-center justify-around sm:rounded-b-[32px]">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active =
-              menu === item.key ||
-              (item.key === "kelompok" && menu === "nilai_kelompok");
-            if (item.primary) {
-              return (
-                <button
-                  key={item.key}
-                  onClick={() => navigateTo(item.key)}
-                  className="flex flex-col items-center -mt-6 active:scale-95 transition"
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-500/35 flex items-center justify-center border-4 border-white">
-                    <Icon size={24} />
-                  </div>
-                  <span
-                    className={`text-[10px] font-bold mt-1 ${
-                      active ? "text-indigo-600" : "text-slate-500"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </button>
-              );
-            }
+      {/* Bottom Navigation Bar — DI LUAR Main App Card agar fixed 100% nempel ke layar */}
+      <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200/80 px-2 pt-2 pb-3 flex items-center justify-around sm:rounded-t-3xl shadow-[0_-8px_30px_rgba(15,23,42,0.08)]">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active =
+            menu === item.key ||
+            (item.key === "kelompok" && menu === "nilai_kelompok");
+          if (item.primary) {
             return (
               <button
                 key={item.key}
                 onClick={() => navigateTo(item.key)}
-                className={`flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition ${
-                  active
-                    ? "text-indigo-600"
-                    : "text-slate-400 hover:text-slate-600"
-                }`}
+                className="flex flex-col items-center -mt-6 active:scale-95 transition"
               >
-                <Icon size={20} strokeWidth={active ? 2.5 : 2} />
-                <span className="text-[10px] font-bold">{item.label}</span>
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-500/35 flex items-center justify-center border-4 border-white">
+                  <Icon size={24} />
+                </div>
+                <span
+                  className={`text-[10px] font-bold mt-1 ${
+                    active ? "text-indigo-600" : "text-slate-500"
+                  }`}
+                >
+                  {item.label}
+                </span>
               </button>
             );
-          })}
-        </nav>
-      </div>
+          }
+          return (
+            <button
+              key={item.key}
+              onClick={() => navigateTo(item.key)}
+              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition ${
+                active
+                  ? "text-indigo-600"
+                  : "text-slate-400 hover:text-slate-600"
+              }`}
+            >
+              <Icon size={20} strokeWidth={active ? 2.5 : 2} />
+              <span className="text-[10px] font-bold">{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* Modal Detail Kelompok */}
       {activeKelompokModal && (
