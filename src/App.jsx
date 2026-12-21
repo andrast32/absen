@@ -246,22 +246,45 @@ export default function App() {
     setScanning(true);
     setTimeout(async () => {
       try {
+        const el = document.getElementById("qr-reader");
+        if (!el) throw new Error("Elemen kamera belum siap, coba lagi.");
+
         const scanner = new Html5Qrcode("qr-reader");
         html5QrRef.current = scanner;
-        await scanner.start(
-          { facingMode: "environment" },
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          async (decodedText) => {
-            await stopScanner();
-            handleQrDecoded(decodedText);
-          },
-          () => {}
-        );
-      } catch {
+
+        try {
+          await scanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            async (decodedText) => {
+              await stopScanner();
+              handleQrDecoded(decodedText);
+            },
+            () => {}
+          );
+        } catch {
+          // Fallback: ambil daftar kamera langsung
+          const cameras = await Html5Qrcode.getCameras();
+          if (!cameras || cameras.length === 0) {
+            throw new Error("Kamera tidak ditemukan di perangkat.");
+          }
+          await scanner.start(
+            cameras[cameras.length - 1].id,
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            async (decodedText) => {
+              await stopScanner();
+              handleQrDecoded(decodedText);
+            },
+            () => {}
+          );
+        }
+      } catch (err) {
         setScanning(false);
-        setScanError("Kamera tidak bisa dibuka. Pastikan izin kamera aktif.");
+        setScanError(
+          `Kamera gagal dibuka: ${err?.message || err || "Pastikan izin kamera aktif."}`
+        );
       }
-    }, 100);
+    }, 200);
   }
 
   async function stopScanner() {
@@ -734,7 +757,7 @@ export default function App() {
                       { label: "Hadir", val: riwayatData.summary?.HADIR || 0, cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
                       { label: "Izin", val: riwayatData.summary?.IZIN || 0, cls: "bg-sky-50 text-sky-700 border-sky-200" },
                       { label: "Sakit", val: riwayatData.summary?.SAKIT || 0, cls: "bg-amber-50 text-amber-700 border-amber-200" },
-                      { label: "Alfa", val: riwayatData.summary?.["TIDAK HADIR"] || 0, cls: "bg-rose-50 text-rose-700 border-rose-200" },
+                      { label: "Alfa", val: (riwayatData.summary?.["TIDAK HADIR"] || 0) + (riwayatData.summary?.ALFA || 0), cls: "bg-rose-50 text-rose-700 border-rose-200" },
                     ].map((b) => (
                       <div key={b.label} className={`p-2 rounded-xl border ${b.cls}`}>
                         <span className="text-lg font-extrabold block leading-none">{b.val}</span>
