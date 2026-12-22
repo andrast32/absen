@@ -8,3 +8,76 @@
   border-radius: 1rem;
   object-fit: cover;
 }
+@keyframes coffeeSwirl {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes coffeeRipple {
+  0% { transform: scale(0.65); opacity: 0.7; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+@keyframes spoonOrbit {
+  0%   { transform: translate(-10px, -1px) rotate(-18deg); }
+  25%  { transform: translate(0px, 3px) rotate(-2deg); }
+  50%  { transform: translate(10px, -1px) rotate(18deg); }
+  75%  { transform: translate(0px, -4px) rotate(2deg); }
+  100% { transform: translate(-10px, -1px) rotate(-18deg); }
+}
+
+@keyframes steamCurl1 {
+  0%   { opacity: 0; transform: translateY(6px) translateX(0px) scaleY(0.75); }
+  35%  { opacity: 0.75; }
+  70%  { opacity: 0.4; transform: translateY(-8px) translateX(3px) scaleY(1.1); }
+  100% { opacity: 0; transform: translateY(-16px) translateX(-2px) scaleY(1.25); }
+}
+
+@keyframes steamCurl2 {
+  0%   { opacity: 0; transform: translateY(8px) translateX(0px) scaleY(0.8); }
+  40%  { opacity: 0.85; }
+  75%  { opacity: 0.45; transform: translateY(-10px) translateX(-3px) scaleY(1.15); }
+  100% { opacity: 0; transform: translateY(-18px) translateX(2px) scaleY(1.3); }
+}
+
+@keyframes aromaFloat {
+  0%, 100% { transform: translateY(0px) scale(0.9); opacity: 0.35; }
+  50%      { transform: translateY(-8px) scale(1.15); opacity: 0.9; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-coffee-swirl {
+  transform-origin: 40px 41px;
+  animation: coffeeSwirl 1.9s linear infinite;
+}
+
+.animate-coffee-ripple {
+  transform-origin: 40px 41px;
+  animation: coffeeRipple 1.6s ease-out infinite;
+}
+
+.animate-coffee-ripple-delay {
+  transform-origin: 40px 41px;
+  animation: coffeeRipple 1.6s ease-out 0.8s infinite;
+}
+
+.animate-spoon-orbit {
+  transform-origin: 40px 14px;
+  animation: spoonOrbit 1.45s ease-in-out infinite;
+}
+
+.animate-steam-1 { animation: steamCurl1 2.2s ease-in-out infinite; }
+.animate-steam-2 { animation: steamCurl2 2.4s ease-in-out 0.55s infinite; }
+.animate-steam-3 { animation: steamCurl1 2.1s ease-in-out 1.1s infinite; }
+
+.animate-aroma-1 { animation: aromaFloat 2.6s ease-in-out infinite; }
+.animate-aroma-2 { animation: aromaFloat 3.1s ease-in-out 0.7s infinite; }
+.animate-aroma-3 { animation: aromaFloat 2.8s ease-in-out 1.4s infinite; }
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
